@@ -215,3 +215,4 @@ jobs:
           psql -h localhost -U postgres -d postgres -f scripts/test_outfit_import.sql
           psql -h localhost -U postgres -d postgres -f scripts/test_personal_wardrobe.sql
           psql -h localhost -U postgres -d postgres -f scripts/test_account_privacy.sql
+          psql -h localhost -U postgres -d postgres -f scripts/test_sale_matches.sql

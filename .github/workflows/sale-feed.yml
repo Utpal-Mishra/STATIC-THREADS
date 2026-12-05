@@ -1,0 +1,21 @@
+name: Refresh approved sale offers
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 */6 * * *"
+permissions:
+  contents: read
+concurrency: sale-feed-refresh
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && vars.SALE_FEED_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    environment: supabase-production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import authorised offer snapshot
+        env:
+          SALE_FEED_URL: ${{ secrets.SALE_FEED_URL }}
+          PGDATABASE: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+        run: python3 scripts/import_sale_feed.py

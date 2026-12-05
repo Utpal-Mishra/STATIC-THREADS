@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SaleMatches } from "@/components/SaleMatches";
 import type { WardrobeCatalog } from "@/types/catalog";
 
 interface SaleRadarProps {
@@ -89,6 +90,8 @@ function unique(values: string[]): string[] {
 }
 
 export function SaleRadar({ catalog }: SaleRadarProps) {
+  const feedEnabled = process.env.NEXT_PUBLIC_SALE_FEED_ENABLED === "true";
+  const [savedRules, setSavedRules] = useState<StoredSalePreferences>();
   const [enabled, setEnabled] = useState(false);
   const [minimumDiscount, setMinimumDiscount] = useState("20");
   const [maximumPrice, setMaximumPrice] = useState("150");
@@ -126,6 +129,7 @@ export function SaleRadar({ catalog }: SaleRadarProps) {
           ))
           : retailerOptions.map((item) => item.name)
       );
+      setSavedRules(preferences);
       setSaveMessage("Saved rules restored from this device.");
     } catch {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -148,6 +152,7 @@ export function SaleRadar({ catalog }: SaleRadarProps) {
       retailers
     };
 
+    setSavedRules(preferences);
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
     setSaveMessage("Sale rules saved on this device.");
   }
@@ -161,9 +166,7 @@ export function SaleRadar({ catalog }: SaleRadarProps) {
     const permission = await Notification.requestPermission();
 
     if (permission === "granted") {
-      new Notification("Static Threads sale radar", {
-        body: "Notifications are enabled. Live sale alerts will start after retailer feeds are connected."
-      });
+      window.localStorage.setItem("static-threads-sale-alerts", "on");
       setNotificationMessage("Browser notifications are enabled.");
       return;
     }
@@ -178,7 +181,7 @@ export function SaleRadar({ catalog }: SaleRadarProps) {
           <p className="eyebrow eyebrow-coral">Smart shopping</p>
           <h2 id="sale-heading">Sale radar</h2>
         </div>
-        <span className="feature-status">Preference setup live · feeds next</span>
+        <span className="feature-status">{feedEnabled ? "Wardrobe offer matching" : "Preference setup live · feeds next"}</span>
       </div>
 
       <div className="sale-intro-grid">
@@ -292,7 +295,9 @@ export function SaleRadar({ catalog }: SaleRadarProps) {
           <p className="form-message subtle" aria-live="polite">{notificationMessage}</p>
         </article>
 
-        <aside className="feed-readiness-card">
+        {feedEnabled ? <aside className="feed-readiness-card">
+          {savedRules?.enabled ? <SaleMatches rules={savedRules} /> : <p>Enable and save your sale rules to check offers.</p>}
+        </aside> : <aside className="feed-readiness-card">
           <p className="micro-label">Honest status</p>
           <h3>Rules are ready. Live retailer feeds are not connected yet.</h3>
           <p>
@@ -305,7 +310,7 @@ export function SaleRadar({ catalog }: SaleRadarProps) {
             <li>Match brand, size, category and wardrobe compatibility.</li>
             <li>Notify only when the saved rule is satisfied.</li>
           </ol>
-        </aside>
+        </aside>}
       </div>
 
       <div className="retailer-grid" aria-label="Planned retailer coverage">

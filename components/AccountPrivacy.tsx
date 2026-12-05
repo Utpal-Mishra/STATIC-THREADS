@@ -64,6 +64,7 @@ export function AccountPrivacy({ userId }: { userId: string }) {
           previous = batch;
           await request("/storage/v1/object/wardrobe-private", { method: "DELETE", body: JSON.stringify({ prefixes: result.paths }) });
         }
+        try { localStorage.removeItem("static-threads-sale-notified-" + userId); } catch { /* Storage may be disabled. */ }
         setMessage("Account deleted.");
         const client = getSupabaseBrowser();
         if ((await client?.auth.getSession())?.data.session?.user.id === userId) await client?.auth.signOut({ scope: "local" });
@@ -94,6 +95,8 @@ export function AccountPrivacy({ userId }: { userId: string }) {
         try {
           localStorage.removeItem("static-threads-outfit-chat-demo-v1");
           localStorage.removeItem("static-threads-sale-preferences");
+          localStorage.removeItem("static-threads-sale-alerts");
+          localStorage.removeItem("static-threads-sale-notified-" + userId);
           setMessage("Demo history and sale rules cleared on this browser.");
         } catch { setMessage("Browser storage could not be cleared."); }
       }}>Clear demo history and sale rules</button>

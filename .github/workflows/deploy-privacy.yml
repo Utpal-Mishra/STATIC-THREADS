@@ -18,3 +18,4 @@ jobs:
         run: |
           test -n "$PGDATABASE" || { echo "Configure SUPABASE_DB_URL in supabase-production."; exit 1; }
           psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612050001_account_privacy.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612050002_sale_offers.sql

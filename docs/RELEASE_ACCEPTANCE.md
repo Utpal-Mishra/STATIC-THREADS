@@ -21,3 +21,5 @@ Apply the personal wardrobe setup before enabling account privacy. Existing inst
 Deletion needs a fresh sign-in and explicit confirmation. The app removes objects through the Storage API in batches and verifies their absence before deleting the active account and its dependent rows. Reopen Account privacy to retry interrupted cleanup. Run the destructive acceptance scenario only against disposable accounts.
 
 For GitHub-managed database deployment, configure the production connection string as the environment secret `SUPABASE_DB_URL` in `supabase-production`. Run **Deploy account privacy migration** from main after the wardrobe setup is present. The workflow installs functions only. It never invokes an account deletion.
+
+The separate **Deploy outfit services** workflow deploys the existing recognition and web mannequin functions. It reads `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` from the production environment. Configure the provider-side secrets and models according to the photo import and web mannequin guides, run a consented test and then enable the appropriate frontend flags. Deploying a function does not consume model quota by itself.
