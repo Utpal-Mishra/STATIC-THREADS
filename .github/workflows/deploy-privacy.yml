@@ -1,0 +1,21 @@
+name: Deploy account privacy migration
+on:
+  workflow_dispatch:
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    environment: supabase-production
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply account privacy functions
+        env:
+          PGDATABASE: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+          PGCONNECT_TIMEOUT: 15
+        run: |
+          test -n "$PGDATABASE" || { echo "Configure SUPABASE_DB_URL in supabase-production."; exit 1; }
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612050001_account_privacy.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/202612050002_sale_offers.sql

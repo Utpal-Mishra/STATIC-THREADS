@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { projectedCostPerWear, retailerProductKey } from "@/lib/purchase-check";
 import { MannequinGallery } from "@/components/MannequinGallery";
 import { recommendationColourVariants, type RecommendationColourVariantId } from "@/data/recommendation-colour-variants";
 import { shopSuggestions } from "@/data/shop-similar";
@@ -60,6 +61,9 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
   const [occasion, setOccasion] = useState<OccasionLabel>("Office");
   const [lockedItemId, setLockedItemId] = useState("none");
   const [productId, setProductId] = useState(shopSuggestions[0]?.id ?? "");
+  const [productUrl, setProductUrl] = useState("");
+  const [urlFeedback, setUrlFeedback] = useState("");
+  const [expectedWears, setExpectedWears] = useState("");
   const byId = useMemo(() => new Map(catalog.items.map((item) => [item.id, item])), [catalog.items]);
 
   const outfit = useMemo(() => {
@@ -82,6 +86,7 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
   const duplicate = suggestion ? duplicateRisk(catalog, suggestion.category, suggestion.colour) : 0;
   const price = suggestion ? parseEuro(suggestion.priceLabel) : null;
   const value = suggestion ? wardrobeValue(suggestion.match, suggestion.pairsWith.length, duplicate, price) : null;
+  const costPerWear = projectedCostPerWear(price, expectedWears);
   const decision = value ? verdict(value.utility, duplicate, price) : null;
 
   return (
@@ -168,6 +173,20 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
               </select>
             </label>
 
+            <details>
+              <summary>Check a retailer link</summary>
+              <form onSubmit={event => {
+                event.preventDefault();
+                const key = retailerProductKey(productUrl);
+                const match = key && shopSuggestions.find(entry => entry.sourceType === "product" && retailerProductKey(entry.href) === key);
+                if (match) setProductId(match.id);
+                setUrlFeedback(match ? `Showing the recorded check for ${match.name}.` : "This product has no recorded wardrobe match yet.");
+              }}>
+                <label className="product-select"><span>Product URL</span><input type="url" required value={productUrl} onChange={event => { setProductUrl(event.target.value); setUrlFeedback(""); }} /></label>
+                <button type="submit">Find product</button>
+                <p role="status">{urlFeedback}</p>
+              </form>
+            </details>
             <div className="value-metrics">
               <div><span>Wardrobe fit</span><strong>{suggestion.match}%</strong></div>
               <div><span>Utility score</span><strong>{value.utility}/100</strong></div>
@@ -184,6 +203,11 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
               {value.costPerOutfit ? <strong>≈ €{value.costPerOutfit.toFixed(2)} / new outfit</strong> : null}
             </div>
 
+            {price !== null && suggestion.sourceType === "product" && <label className="product-select">
+              <span>Expected number of wears</span>
+              <input type="number" min="1" step="1" value={expectedWears} onChange={event => setExpectedWears(event.target.value)} />
+              {costPerWear !== null && <small aria-live="polite">Estimated €{costPerWear.toFixed(2)} per wear at the listed price.</small>}
+            </label>}
             <p className="decision-explanation">{decision.copy}</p>
             <p className="decision-explanation">{suggestion.reason}</p>
             <div className="pairs-preview">

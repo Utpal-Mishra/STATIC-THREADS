@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 — Account privacy and release acceptance
+
+- Add account data downloads with private photos and confirmed account deletion with retryable Storage cleanup. Apply the account privacy migration to enable the cloud actions.
+- Add database isolation and deletion checks to CI and a private beta acceptance matrix.
+- Check published routes and assets against the exact release revision. Add catalogue product URL lookup and an estimated cost per wear to Decide.
+- Add approved-feed ingestion, account-scoped Sale Radar matching and optional foreground notifications.
+
 ## 2026-11-13 — Mannequin previews for every occasion
 
 - Extend the five-pose gallery in Decide to Office, Dinner, Travel, Date and Casual alongside Weekend. Show the board for the recommended outfit when available.

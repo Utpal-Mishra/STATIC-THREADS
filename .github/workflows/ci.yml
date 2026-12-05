@@ -38,6 +38,11 @@ jobs:
       - name: Type-check application
         run: npm run typecheck
 
+      - name: Validate retailer link matching and cost per wear
+        run: |
+          npx --no-install tsc lib/purchase-check.ts --outDir /tmp/static-threads-purchase-check --target ES2022 --module commonjs --skipLibCheck
+          node scripts/test_purchase_check.cjs
+
       - name: Validate outfit planning constraints
         run: npm run test:planner
 
@@ -209,3 +214,5 @@ jobs:
           psql -h localhost -U postgres -d postgres -f scripts/test_outfit_visual_quota.sql
           psql -h localhost -U postgres -d postgres -f scripts/test_outfit_import.sql
           psql -h localhost -U postgres -d postgres -f scripts/test_personal_wardrobe.sql
+          psql -h localhost -U postgres -d postgres -f scripts/test_account_privacy.sql
+          psql -h localhost -U postgres -d postgres -f scripts/test_sale_matches.sql

@@ -133,3 +133,15 @@ The same names appear in the monitor checkboxes and planned-coverage cards. Retu
 This expands preference coverage only. No live sale feed, price/size/stock adapter, personalised scheduled matching job or alert delivery has been activated for these brands. Similar's curated product references and metadata refresh do not establish a sale-monitoring feed. Existing minimum-discount, maximum-price, paused/enabled and browser-permission flows remain. Browser permission alone does not create live monitoring.
 
 DIESEL refers to the international brand used in the retailer matches at ie.diesel.com; a future adapter must keep it distinct from the separate diesel.ie store. No retailer API, affiliate agreement or commercial partnership is implied.
+
+## Approved feed and personal matching
+
+Apply `supabase/migrations/202612050002_sale_offers.sql` after the personal wardrobe schema. The scheduled **Refresh approved sale offers** workflow accepts one authorised full JSON snapshot for the Irish market. Configure the HTTPS URL as `SALE_FEED_URL` and the database connection as `SUPABASE_DB_URL` in the supabase-production environment. Set the repository variable `SALE_FEED_ENABLED=true` when the feed is licensed and available, run the refresh and redeploy Pages. A successful empty snapshot withdraws all offers. Invalid snapshots roll back, and offers expire after 24 hours.
+
+The array contains only discounted offers, with one entry per retailer/product, EUR prices, sizes confirmed in stock and the observation timestamp. Each entry supplies the following fields.
+
+```json
+{"retailer":"NEXT","product_key":"fixture","name":"Fixture shirt","brand":"NEXT","category":"shirts","colour":"blue","sizes":["M"],"pairs_with_categories":["trousers"],"price_eur":30,"original_eur":50,"product_url":"https://www.next.ie/example","checked_at":"2026-12-01T10:00:00Z"}
+```
+
+The example is synthetic. The database matches an account's own brand, category and known size, pairs the offer with an available garment and excludes owned category/colour duplicates. A signed-in user enables and saves the device's rules to open the inbox. With browser permission, the visible app can notify when a matching product or price first appears. Closed-app push and email delivery require separate infrastructure. A connected generic feed requires its owner to map each permitted retailer source into this format. No retailer partnership is implied.

@@ -53,6 +53,9 @@ const server = http.createServer((req, res) => {
       assert.ok(req.headers().authorization?.startsWith('Bearer '));
       status = failUser ? 401 : 200;
       body = failUser ? { code: 'bad_jwt', msg: 'Invalid token' } : user;
+    } else if (url.pathname.endsWith('/rpc/export_my_account')) {
+      assert.ok(req.headers().authorization?.startsWith('Bearer '));
+      body = { account_id: user.id, photos: [], wardrobe: [{name:'Demo test shirt'}] };
     } else if (url.pathname.endsWith('/logout')) {
       logouts++;
       assert.equal(url.searchParams.get('scope'), 'local');
@@ -78,6 +81,15 @@ const server = http.createServer((req, res) => {
     await page.goto(origin + account + '?code=valid&keep=1');
     await page.getByText('Signed in as', { exact: false }).waitFor();
     assert.equal(new URL(page.url()).search, '?keep=1');
+    await page.getByText('Account privacy', {exact:true}).click();
+    assert.equal(await page.getByRole('button', {name:'Permanently delete my account'}).isDisabled(), true);
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', {name:'Download my data'}).click();
+    const download = await downloadPromise;
+    const exported = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
+    assert.equal(exported.account_id, user.id);
+    assert.equal(exported.wardrobe[0].name, 'Demo test shirt');
+    await page.getByText('Account privacy', {exact:true}).click();
     assert.equal(exchanges, 1);
     await page.screenshot({ path: '/tmp/static-threads-auth-qa/signed-in-mobile.png', fullPage: true });
     await page.reload();

@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_BASE_PATH: /STATIC-THREADS
+      NEXT_PUBLIC_SALE_FEED_ENABLED: ${{ vars.SALE_FEED_ENABLED }}
       NEXT_PUBLIC_OUTFIT_IMPORT_ENABLED: ${{ vars.NEXT_PUBLIC_OUTFIT_IMPORT_ENABLED }}
       NEXT_PUBLIC_OUTFIT_VISUALS_ENABLED: ${{ vars.NEXT_PUBLIC_OUTFIT_VISUALS_ENABLED }}
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
@@ -63,6 +64,7 @@ jobs:
           test -f out/index.html
           test -d out/_next
           cp out/index.html out/404.html
+          echo "$GITHUB_SHA" > out/release.txt
           touch out/.nojekyll
           echo "Static Threads export verified for /STATIC-THREADS"
 
@@ -82,3 +84,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - uses: actions/checkout@v4
+      - name: Verify published release and application routes
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/check_pages_release.py "$PAGES_URL" "$GITHUB_SHA"

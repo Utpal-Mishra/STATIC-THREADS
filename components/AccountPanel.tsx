@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccountPrivacy } from "@/components/AccountPrivacy";
 import { FormEvent, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { authErrorMessage, getSupabaseBrowser, requestMagicLink } from "@/lib/supabase-browser";
@@ -77,6 +78,7 @@ export function AccountPanel() {
             <p className="account-message">Your account is connected. Open your personal wardrobe to add clothing and sync private photos. The sample catalogue stays available separately.</p>
             <Link className="photo-import-entry" href="/wardrobe/">Open personal wardrobe</Link>
             <Link className="photo-import-entry" href="/outfits/">My outfits</Link>
+            {auth.user && <AccountPrivacy key={auth.user.id} userId={auth.user.id} />}
             <button type="button" onClick={signOut} disabled={status === "signing-out"}>{status === "signing-out" ? "Signing out…" : "Sign out of this browser"}</button>
           </div>
         ) : enabled ? (
