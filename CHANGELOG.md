@@ -4,6 +4,7 @@
 
 - Add account data downloads with private photos and confirmed account deletion with retryable Storage cleanup. Apply the account privacy migration to enable the cloud actions.
 - Add database isolation and deletion checks to CI and a private beta acceptance matrix.
+- Check published routes and assets against the exact release revision. Add catalogue product URL lookup and an estimated cost per wear to Decide.
 
 ## 2026-11-13 — Mannequin previews for every occasion
 

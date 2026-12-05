@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { verifiedWardrobeRequest } from "@/lib/personal-wardrobe";
+import { verifiedWardrobeRequest, WardrobeError } from "@/lib/personal-wardrobe";
 import { getSupabaseBrowser } from "@/lib/supabase-browser";
 
 type Photo = { path: string; uploaded: boolean; data?: string };
@@ -68,8 +68,10 @@ export function AccountPrivacy({ userId }: { userId: string }) {
         const client = getSupabaseBrowser();
         if ((await client?.auth.getSession())?.data.session?.user.id === userId) await client?.auth.signOut({ scope: "local" });
       }
-    } catch {
-      if (!controller.signal.aborted) setMessage(action === "export"
+    } catch (error) {
+      if (!controller.signal.aborted) setMessage(error instanceof WardrobeError && error.kind === "setup"
+        ? "Account privacy setup is pending on this Supabase project. Your administrator can apply the account privacy migration."
+        : action === "export"
         ? "Download incomplete. Check your connection and account setup, then retry."
         : "Deletion could not be confirmed. Sign in with a fresh email link and retry to finish any pending cleanup.");
     } finally {
@@ -85,6 +87,17 @@ export function AccountPrivacy({ userId }: { userId: string }) {
     <p>Permanently delete your account, garments, photos, saved outfits and wear history. Sign in with a fresh email link within 15 minutes of starting. Download anything you want to keep first.</p>
     <label>Type DELETE to confirm<input value={confirm} autoComplete="off" disabled={busy} onChange={event => setConfirm(event.target.value)} /></label>
     <button type="button" disabled={busy || confirm !== "DELETE"} onClick={() => run("delete")}>Permanently delete my account</button>
+    <details>
+      <summary>Clear this browser’s demo history and sale rules</summary>
+      <p>This clears saved demo outfits, demo wear history and Sale Radar preferences for everyone using this browser.</p>
+      <button type="button" disabled={busy} onClick={() => {
+        try {
+          localStorage.removeItem("static-threads-outfit-chat-demo-v1");
+          localStorage.removeItem("static-threads-sale-preferences");
+          setMessage("Demo history and sale rules cleared on this browser.");
+        } catch { setMessage("Browser storage could not be cleared."); }
+      }}>Clear demo history and sale rules</button>
+    </details>
     <p role="status">{message}</p>
   </details>;
 }

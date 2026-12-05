@@ -63,6 +63,7 @@ jobs:
           test -f out/index.html
           test -d out/_next
           cp out/index.html out/404.html
+          echo "$GITHUB_SHA" > out/release.txt
           touch out/.nojekyll
           echo "Static Threads export verified for /STATIC-THREADS"
 
@@ -82,3 +83,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - uses: actions/checkout@v4
+      - name: Verify published release and application routes
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/check_pages_release.py "$PAGES_URL" "$GITHUB_SHA"
