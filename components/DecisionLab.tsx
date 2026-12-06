@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { projectedCostPerWear, retailerProductKey } from "@/lib/purchase-check";
 import { MannequinGallery } from "@/components/MannequinGallery";
-import { recommendationColourVariants, type RecommendationColourVariantId } from "@/data/recommendation-colour-variants";
+import { FrontViewBackground } from "@/components/FrontViewBackground";
+import { recommendationMannequin, type MannequinBoard } from "@/lib/outfit-visuals";
 import { shopSuggestions } from "@/data/shop-similar";
 import { styleProfile } from "@/data/style-profile";
 import type { WardrobeCatalog, WardrobeItem } from "@/types/catalog";
@@ -13,11 +14,11 @@ type OccasionLabel = (typeof OCCASIONS)[number];
 
 const outfitPreference: Record<OccasionLabel, string[]> = {
   Office: ["city-minimal", "layered-neutral"],
-  Weekend: ["weekend-ease", "utility-travel", "layered-neutral"],
-  Dinner: ["city-minimal", "layered-neutral"],
+  Weekend: ["weekend-ease", "green-grey-tonal", "utility-travel", "layered-neutral"],
+  Dinner: ["city-minimal", "dark-earth-city", "layered-neutral"],
   Travel: ["utility-travel", "weekend-ease", "layered-neutral"],
-  Date: ["city-minimal", "layered-neutral"],
-  Casual: ["weekend-ease", "utility-travel", "layered-neutral"]
+  Date: ["city-minimal", "dark-earth-city", "layered-neutral"],
+  Casual: ["weekend-ease", "green-grey-tonal", "utility-travel", "layered-neutral"]
 };
 
 function duplicateRisk(catalog: WardrobeCatalog, category: string, colour: string) {
@@ -57,6 +58,31 @@ function hasItem(itemIds: readonly string[], id: string) {
   return itemIds.includes(id);
 }
 
+type StyleOutfit = (typeof styleProfile.outfits)[number];
+
+/** Every recommended combination for the occasion, or every combination that uses the chosen piece. */
+function recommendedCombinations(occasion: OccasionLabel, lockedItemId: string): StyleOutfit[] {
+  const preferred = outfitPreference[occasion];
+  const forOccasion = preferred
+    .map((id) => styleProfile.outfits.find((entry) => entry.id === id))
+    .filter((entry): entry is StyleOutfit => Boolean(entry));
+  if (lockedItemId === "none") return forOccasion.length ? forOccasion : [styleProfile.outfits[0]];
+  const withItem = styleProfile.outfits
+    .filter((entry) => hasItem(entry.itemIds, lockedItemId))
+    .sort((a, b) => Number(preferred.includes(b.id)) - Number(preferred.includes(a.id)) || b.score - a.score);
+  return withItem.length ? withItem : forOccasion;
+}
+
+function FrontPose({ board }: { board: MannequinBoard }) {
+  const frame = board.frames[2];
+  const sourceId = `decide-${board.asset.replace(/[^a-z0-9]/gi, "")}`;
+  return <svg aria-hidden="true" viewBox={frame.join(" ")} preserveAspectRatio="xMidYMid meet">
+    <defs><clipPath id={`${sourceId}-clip`}><rect x={frame[0]} y={frame[1]} width={frame[2]} height={frame[3]} /></clipPath></defs>
+    <FrontViewBackground frame={frame} sourceId={sourceId} />
+    <image id={sourceId} href={board.asset} width={board.width} height={board.height} clipPath={`url(#${sourceId}-clip)`} />
+  </svg>;
+}
+
 export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
   const [occasion, setOccasion] = useState<OccasionLabel>("Office");
   const [lockedItemId, setLockedItemId] = useState("none");
@@ -66,21 +92,17 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
   const [expectedWears, setExpectedWears] = useState("");
   const byId = useMemo(() => new Map(catalog.items.map((item) => [item.id, item])), [catalog.items]);
 
-  const outfit = useMemo(() => {
-    const preferred = outfitPreference[occasion];
-    const candidates = styleProfile.outfits.filter((entry) => preferred.includes(entry.id));
-    if (lockedItemId === "none") return candidates[0] ?? styleProfile.outfits[0];
-    return candidates.find((entry) => hasItem(entry.itemIds, lockedItemId))
-      ?? styleProfile.outfits.find((entry) => hasItem(entry.itemIds, lockedItemId))
-      ?? candidates[0]
-      ?? styleProfile.outfits[0];
-  }, [occasion, lockedItemId]);
-
-  const variants = recommendationColourVariants[outfit.id as RecommendationColourVariantId];
-  // The grey board is closer to Weekend Ease's listed grey shirt and denim.
-  const mannequin = outfit.id === "weekend-ease"
-    ? variants?.find(variant => variant.id === "grey-light-grey")
-    : variants?.find(variant => variant.original);
+  const [choice, setChoice] = useState(0);
+  const combinations = useMemo(() => recommendedCombinations(occasion, lockedItemId).map((entry) => ({
+    outfit: entry,
+    board: recommendationMannequin(entry, entry.itemIds.flatMap((id) => {
+      const item = byId.get(id);
+      return item ? [{ category: item.category, colour: item.primaryColour }] : [];
+    }))
+  })), [occasion, lockedItemId, byId]);
+  const selected = combinations[Math.min(choice, combinations.length - 1)];
+  const outfit = selected.outfit;
+  const mannequin = selected.board;
 
   const suggestion = shopSuggestions.find((entry) => entry.id === productId) ?? shopSuggestions[0];
   const duplicate = suggestion ? duplicateRisk(catalog, suggestion.category, suggestion.colour) : 0;
@@ -112,13 +134,13 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
           <div className="decision-controls">
             <label>
               <span>Occasion</span>
-              <select value={occasion} onChange={(event) => setOccasion(event.target.value as OccasionLabel)}>
+              <select value={occasion} onChange={(event) => { setOccasion(event.target.value as OccasionLabel); setChoice(0); }}>
                 {OCCASIONS.map((label) => <option key={label}>{label}</option>)}
               </select>
             </label>
             <label>
               <span>Build around</span>
-              <select value={lockedItemId} onChange={(event) => setLockedItemId(event.target.value)}>
+              <select value={lockedItemId} onChange={(event) => { setLockedItemId(event.target.value); setChoice(0); }}>
                 <option value="none">Choose for me</option>
                 {catalog.items.filter((item) => item.status === "available").map((item) => (
                   <option key={item.id} value={item.id}>{item.name}</option>
@@ -127,15 +149,18 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
             </label>
           </div>
 
+          <div className="decision-combinations" role="group" aria-label={`${combinations.length} recommended combination${combinations.length === 1 ? "" : "s"}`}>
+            {combinations.map((entry, index) => (
+              <button type="button" key={entry.outfit.id} aria-pressed={entry === selected} onClick={() => setChoice(index)}>
+                {entry.board ? <FrontPose board={entry.board} /> : <span className="decision-combination-empty" aria-hidden="true" />}
+                <span><strong>{entry.outfit.name}</strong><small>{entry.outfit.score}% match</small></span>
+              </button>
+            ))}
+          </div>
+
           {mannequin ? (
             <div className="decision-mannequin">
-              <MannequinGallery key={mannequin.asset} board={{
-                asset: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${mannequin.asset}`,
-                width: mannequin.width,
-                height: mannequin.height,
-                frames: mannequin.frames,
-                label: `${outfit.name} · ${mannequin.label}`
-              }} />
+              <MannequinGallery key={mannequin.asset} board={mannequin} />
             </div>
           ) : (
             <p className="chat-visual-note">A mannequin preview isn’t available for this outfit yet.</p>
@@ -153,7 +178,7 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
             })}
           </div>
           <p className="decision-explanation">{outfit.why}</p>
-          <div className="decision-actions"><button type="button" onClick={() => setLockedItemId("none")}>Give me another direction</button><span>{outfit.mood}</span></div>
+          <div className="decision-actions"><button type="button" disabled={combinations.length < 2} onClick={() => setChoice((index) => (index + 1) % combinations.length)}>Give me another direction</button><span>{outfit.mood}</span></div>
         </article>
 
         {suggestion && value && decision ? (
