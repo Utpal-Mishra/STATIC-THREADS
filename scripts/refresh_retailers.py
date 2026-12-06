@@ -15,6 +15,7 @@ import re
 import ssl
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -25,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATH = ROOT / "data" / "retailer-sources.json"
 OUTPUT_PATH = ROOT / "data" / "shop-similar.ts"
 TIMEOUT_SECONDS = 18
+HD_IMAGE_WIDTH = 1200
+QUERY_WIDTH_KEYS = ("w", "width", "wid", "imwidth")
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36 "
@@ -152,6 +155,64 @@ def product_image(product: dict[str, Any] | None, parser: MetadataParser) -> str
     return parser.meta.get("og:image") or parser.meta.get("twitter:image")
 
 
+def _scale_transform_segment(segment: str, target: int) -> str:
+    """Raise a Cloudinary-style transform (w_500,h_500 or w_500%2Ch_500) to the target width."""
+    if "," in segment:
+        separator = ","
+    else:
+        found = re.search(r"%2C", segment, re.IGNORECASE)
+        separator = found.group(0) if found else ","
+    parts = segment.split(separator)
+    width_part = next((part for part in parts if re.fullmatch(r"w_\d+", part)), None)
+    if not width_part:
+        return segment
+    width = int(width_part[2:])
+    if not width or width >= target:
+        return segment
+    ratio = target / width
+    scaled = []
+    for part in parts:
+        if re.fullmatch(r"w_\d+", part):
+            scaled.append(f"w_{target}")
+        elif re.fullmatch(r"h_\d+", part):
+            scaled.append(f"h_{round(int(part[2:]) * ratio)}")
+        elif re.fullmatch(r"q_auto(:|%3A)(eco|low)", part, re.IGNORECASE):
+            scaled.append("q_auto:good")
+        else:
+            scaled.append(part)
+    return separator.join(scaled)
+
+
+def hd_image_url(raw: str | None, target: int = HD_IMAGE_WIDTH) -> str | None:
+    """Mirror of lib/retailer-image.ts hdImageUrl: request retailer images at full resolution."""
+    if not raw:
+        return raw
+    parts = urllib.parse.urlsplit(raw)
+    if not parts.scheme or not parts.netloc:
+        return raw
+    query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    changed = False
+
+    if parts.hostname and parts.hostname.endswith("next.co.uk"):
+        current = dict(query).get("im")
+        match = re.search(r"width=(\d+)", current or "", re.IGNORECASE)
+        if current is None or (match and int(match.group(1)) < target):
+            query = [(k, v) for k, v in query if k != "im"] + [("im", f"Resize,width={target}")]
+            changed = True
+
+    upgraded = []
+    for key, value in query:
+        if key in QUERY_WIDTH_KEYS and value.isdigit() and int(value) < target:
+            upgraded.append((key, str(target)))
+            changed = True
+        else:
+            upgraded.append((key, value))
+
+    path = "/".join(_scale_transform_segment(segment, target) for segment in parts.path.split("/"))
+    new_query = urllib.parse.urlencode(upgraded) if changed else parts.query
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, new_query, parts.fragment))
+
+
 def fetch_metadata(url: str) -> tuple[dict[str, Any], str]:
     request = urllib.request.Request(
         url,
@@ -275,6 +336,8 @@ def main() -> int:
             item["checkedAt"] = today
             item["refreshStatus"] = "manual"
             item["availability"] = f"Current {source['retailer']} range; category link refreshed"
+            if item.get("imageUrl"):
+                item["imageUrl"] = hd_image_url(item["imageUrl"])
             refreshed.append(item)
             continue
 
@@ -285,6 +348,8 @@ def main() -> int:
                 item["priceLabel"] = metadata["priceLabel"]
             if metadata.get("imageUrl"):
                 item["imageUrl"] = metadata["imageUrl"]
+            if item.get("imageUrl"):
+                item["imageUrl"] = hd_image_url(item["imageUrl"])
             if metadata.get("sourceProductCode") and not item.get("productCode"):
                 item["productCode"] = metadata["sourceProductCode"]
             raw_availability = metadata.get("rawAvailability")
@@ -298,6 +363,8 @@ def main() -> int:
             item["checkedAt"] = source.get("seedCheckedAt", "2026-09-02")
             item["refreshStatus"] = "stale"
             item["availability"] = f"Refresh unavailable; open {source['retailer']} to verify current stock"
+            if item.get("imageUrl"):
+                item["imageUrl"] = hd_image_url(item["imageUrl"])
             print(f"STALE {source['retailer']:<8} {source['id']}: {exc}", file=sys.stderr)
         refreshed.append(item)
 
