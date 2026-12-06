@@ -63,9 +63,8 @@ type StyleOutfit = (typeof styleProfile.outfits)[number];
 /** Every recommended combination for the occasion, or every combination that uses the chosen piece. */
 function recommendedCombinations(occasion: OccasionLabel, lockedItemId: string): StyleOutfit[] {
   const preferred = outfitPreference[occasion];
-  const forOccasion = preferred
-    .map((id) => styleProfile.outfits.find((entry) => entry.id === id))
-    .filter((entry): entry is StyleOutfit => Boolean(entry));
+  // Style-profile order keeps the same first pick per occasion as before.
+  const forOccasion = styleProfile.outfits.filter((entry) => preferred.includes(entry.id));
   if (lockedItemId === "none") return forOccasion.length ? forOccasion : [styleProfile.outfits[0]];
   const withItem = styleProfile.outfits
     .filter((entry) => hasItem(entry.itemIds, lockedItemId))
