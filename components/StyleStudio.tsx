@@ -1,4 +1,5 @@
 import { shopSuggestions } from "@/data/shop-similar";
+import { hdImageUrl } from "@/lib/retailer-image";
 import { styleProfile } from "@/data/style-profile";
 import { visualLookbooks, type VisualLookbookId } from "@/data/lookbook-visuals";
 import inspirationImageSets from "@/data/inspiration-image-sets.json";
@@ -131,9 +132,10 @@ export function StyleStudio({ catalog }: { catalog: WardrobeCatalog }) {
                   }}
                 >
                   <img
-                    src={suggestion.imageUrl}
+                    src={hdImageUrl(suggestion.imageUrl)}
                     alt={suggestion.imageAlt ?? `${suggestion.name} from ${suggestion.retailer}`}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     style={{
                       width: "100%",

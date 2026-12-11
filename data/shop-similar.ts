@@ -37,7 +37,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-09-02",
     availability: "Refresh unavailable; open NEXT to verify current stock",
     productCode: "AG4-042",
-    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/AG4042s.jpg",
+    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/AG4042s.jpg?im=Resize%2Cwidth%3D1200",
     imageAlt: "NEXT stone tapered fit chinos",
     refreshStatus: "stale",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -169,7 +169,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-11",
     availability: "Product page reachable at Zara when refreshed",
     productCode: "5588/301/104",
-    imageUrl: "https://static.zara.net/assets/public/1d6c/6c36/6c924db5811f/1a5f9c2d9e72/05588301104-p/05588301104-p.jpg?f=auto&ts=1791300052802&w=560",
+    imageUrl: "https://static.zara.net/assets/public/1d6c/6c36/6c924db5811f/1a5f9c2d9e72/05588301104-p/05588301104-p.jpg?f=auto&ts=1791300052802&w=1200",
     imageAlt: "Zara Striped Poplin Shirt in Striped",
     refreshStatus: "live",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -227,7 +227,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-11",
     availability: "Product page reachable at Zara when refreshed",
     productCode: "5584/471/800",
-    imageUrl: "https://static.zara.net/assets/public/7745/b5e3/8cb14f1ea921/3ccc6db2257f/05584471800-p/05584471800-p.jpg?f=auto&ts=1765295647746&w=560",
+    imageUrl: "https://static.zara.net/assets/public/7745/b5e3/8cb14f1ea921/3ccc6db2257f/05584471800-p/05584471800-p.jpg?f=auto&ts=1765295647746&w=1200",
     imageAlt: "Zara Relaxed Fit Interlock T-Shirt /04 in Black",
     refreshStatus: "live",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -247,7 +247,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-11",
     availability: "Product page reachable at Zara when refreshed",
     productCode: "2553/754/806",
-    imageUrl: "https://static.zara.net/assets/public/27f5/2082/fcd647ce9b00/2093d3b248bb/02553754806-p/02553754806-p.jpg?f=auto&ts=1791200455579&w=560",
+    imageUrl: "https://static.zara.net/assets/public/27f5/2082/fcd647ce9b00/2093d3b248bb/02553754806-p/02553754806-p.jpg?f=auto&ts=1791200455579&w=1200",
     imageAlt: "Zara Pleated Regular Fit Chino Trousers in Stone",
     refreshStatus: "live",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -267,7 +267,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-11",
     availability: "Product page reachable at Zara when refreshed",
     productCode: "0706/952/832",
-    imageUrl: "https://static.zara.net/assets/public/7f14/3980/a198457c96cd/bc3566ebba85/00706952832-p/00706952832-p.jpg?f=auto&ts=1792672335996&w=560",
+    imageUrl: "https://static.zara.net/assets/public/7f14/3980/a198457c96cd/bc3566ebba85/00706952832-p/00706952832-p.jpg?f=auto&ts=1792672335996&w=1200",
     imageAlt: "Zara Wide-Leg Pleated Trousers in Taupe grey",
     refreshStatus: "live",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -395,7 +395,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-11-03",
     availability: "Refresh unavailable; open NEXT to verify current stock",
     productCode: "F29-963",
-    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F29963s.jpg?im=Resize%2Cwidth%3D180",
+    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F29963s.jpg?im=Resize%2Cwidth%3D1200",
     imageAlt: "NEXT Light Blue Regular Fit Oxford Long Sleeve Shirt",
     refreshStatus: "stale",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -415,7 +415,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-11-03",
     availability: "Refresh unavailable; open NEXT to verify current stock",
     productCode: "369-510",
-    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/369510s.jpg?im=Resize%2Cwidth%3D180",
+    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/369510s.jpg?im=Resize%2Cwidth%3D1200",
     imageAlt: "NEXT White Regular Fit Essential Crew Neck Cotton T-Shirt",
     refreshStatus: "stale",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -435,7 +435,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-11-03",
     availability: "Refresh unavailable; open NEXT to verify current stock",
     productCode: "690-177",
-    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/690177s.jpg?im=Resize%2Cwidth%3D180",
+    imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/690177s.jpg?im=Resize%2Cwidth%3D1200",
     imageAlt: "NEXT Navy Blue Straight Fit Stretch Chinos Trousers",
     refreshStatus: "stale",
     lastAttemptAt: "2026-12-11T22:00:11Z"
@@ -614,7 +614,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-11-03",
     availability: "Refresh unavailable; open Adidas to verify current stock",
     productCode: "S75104",
-    imageUrl: "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/deecebcc265c43c6b092a7fa00fed2d0_9366/Stan_Smith_Shoes_White_S75104_01_standard.jpg",
+    imageUrl: "https://assets.adidas.com/images/w_1200%2Cf_auto%2Cq_auto/deecebcc265c43c6b092a7fa00fed2d0_9366/Stan_Smith_Shoes_White_S75104_01_standard.jpg",
     imageAlt: "Adidas Stan Smith Shoes",
     refreshStatus: "stale",
     lastAttemptAt: "2026-12-11T22:00:11Z"
