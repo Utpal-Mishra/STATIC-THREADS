@@ -40,7 +40,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/AG4042s.jpg",
     imageAlt: "NEXT stone tapered fit chinos",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-black-relaxed-shorts",
@@ -58,7 +58,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "1265992001",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-white-linen-shirt",
@@ -77,7 +77,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     productCode: "1063/410/250",
     imageAlt: "Zara 100% Linen Regular Fit Shirt",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "uniqlo-cotton-linen-shirt-jacket",
@@ -98,7 +98,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://image.uniqlo.com/UQ/ST3/eu/imagesgoods/482443/item/eugoods_57_482443_3x4.jpg",
     imageAlt: "UNIQLO cotton linen blend shirt jacket",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-relaxed-trousers",
@@ -115,7 +115,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current Zara range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "cos-beige-overshirt",
@@ -133,7 +133,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open COS to verify current stock",
     productCode: "1326530001",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "mango-linen-shirt",
@@ -152,7 +152,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open MANGO to verify current stock",
     productCode: "27085939",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-striped-poplin-shirt",
@@ -172,7 +172,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://static.zara.net/assets/public/1d6c/6c36/6c924db5811f/1a5f9c2d9e72/05588301104-p/05588301104-p.jpg?f=auto&ts=1791300052802&w=560",
     imageAlt: "Zara Striped Poplin Shirt in Striped",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-striped-linen-blend-shirt",
@@ -191,7 +191,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     productCode: "1063/411/104",
     imageAlt: "Zara Regular Fit Linen Blend Shirt",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-green-heavyweight-tee",
@@ -210,7 +210,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     productCode: "1887/410/500",
     imageAlt: "Zara Basic Heavyweight T-Shirt /03",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-black-interlock-tee",
@@ -230,7 +230,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://static.zara.net/assets/public/7745/b5e3/8cb14f1ea921/3ccc6db2257f/05584471800-p/05584471800-p.jpg?f=auto&ts=1765295647746&w=560",
     imageAlt: "Zara Relaxed Fit Interlock T-Shirt /04 in Black",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-stone-pleated-chinos",
@@ -250,7 +250,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://static.zara.net/assets/public/27f5/2082/fcd647ce9b00/2093d3b248bb/02553754806-p/02553754806-p.jpg?f=auto&ts=1791200455579&w=560",
     imageAlt: "Zara Pleated Regular Fit Chino Trousers in Stone",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "zara-taupe-wide-pleated-trousers",
@@ -270,7 +270,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://static.zara.net/assets/public/7f14/3980/a198457c96cd/bc3566ebba85/00706952832-p/00706952832-p.jpg?f=auto&ts=1792672335996&w=560",
     imageAlt: "Zara Wide-Leg Pleated Trousers in Taupe grey",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-white-cotton-shirt",
@@ -288,7 +288,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "0634037001",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-blue-oxford-shirt",
@@ -306,7 +306,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "1013956003",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-white-regular-tee",
@@ -324,7 +324,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "0685816001",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-black-relaxed-tee",
@@ -342,7 +342,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "1309319010",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-beige-cotton-chinos",
@@ -360,7 +360,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "1019838002",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "hm-brown-loose-cargos",
@@ -378,7 +378,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open H&M to verify current stock",
     productCode: "1300095004",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "next-blue-oxford-shirt",
@@ -398,7 +398,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F29963s.jpg?im=Resize%2Cwidth%3D180",
     imageAlt: "NEXT Light Blue Regular Fit Oxford Long Sleeve Shirt",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "next-white-essential-tee",
@@ -418,7 +418,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/369510s.jpg?im=Resize%2Cwidth%3D180",
     imageAlt: "NEXT White Regular Fit Essential Crew Neck Cotton T-Shirt",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "next-navy-straight-chinos",
@@ -438,7 +438,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/690177s.jpg?im=Resize%2Cwidth%3D180",
     imageAlt: "NEXT Navy Blue Straight Fit Stretch Chinos Trousers",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "mango-white-oxford-shirt",
@@ -456,7 +456,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open MANGO to verify current stock",
     productCode: "27051288/01",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "mango-basic-tee-range",
@@ -473,7 +473,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current MANGO range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "mango-forest-green-chinos",
@@ -493,7 +493,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://media.mango.com/is/image/punto/27056709-48-900?wid=2048",
     imageAlt: "MANGO Regular-Fit Chino Trousers",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "diesel-black-poplin-shirt",
@@ -511,7 +511,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open DIESEL to verify current stock",
     productCode: "A204730GSBH9XX",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "diesel-white-logo-patch-tee",
@@ -529,7 +529,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     availability: "Refresh unavailable; open DIESEL to verify current stock",
     productCode: "A251300QIAM100",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "diesel-chino-range",
@@ -546,7 +546,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current DIESEL range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "pullbear-shirt-range",
@@ -563,7 +563,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current Pull&Bear range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "pullbear-basic-tee-range",
@@ -580,7 +580,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current Pull&Bear range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "pullbear-chino-trouser-range",
@@ -597,7 +597,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current Pull&Bear range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "adidas-white-stan-smith",
@@ -617,7 +617,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/deecebcc265c43c6b092a7fa00fed2d0_9366/Stan_Smith_Shoes_White_S75104_01_standard.jpg",
     imageAlt: "Adidas Stan Smith Shoes",
     refreshStatus: "stale",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "puma-white-black-club-era",
@@ -637,7 +637,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_2000,h_2000/global/397447/07/sv01/fnd/EEA/fmt/png/PUMA-Club-II-Era-Sneakers-Unisex",
     imageAlt: "Puma Club II Era Sneakers",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "nike-white-court-vision",
@@ -657,7 +657,7 @@ export const shopSuggestions: ShopSuggestion[] = [
     imageUrl: "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/706e54b6-9360-4760-817d-86bba495f2e5/NIKE+COURT+VISION+LO+NN.png",
     imageAlt: "Nike Court Vision Low Next Nature",
     refreshStatus: "live",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
   {
     id: "newbalance-neutral-574-range",
@@ -674,6 +674,6 @@ export const shopSuggestions: ShopSuggestion[] = [
     checkedAt: "2026-12-16",
     availability: "Current New Balance range; category link refreshed",
     refreshStatus: "manual",
-    lastAttemptAt: "2026-12-16T01:15:42Z"
+    lastAttemptAt: "2026-12-16T16:00:06Z"
   },
 ];
