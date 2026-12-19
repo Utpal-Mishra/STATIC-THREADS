@@ -289,3 +289,45 @@
 .decision-mannequin .chat-mannequin-thumbs button {
   min-height: 44px;
 }
+
+.decision-combinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.decision-combinations button {
+  display: grid;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.028);
+  text-align: left;
+  cursor: pointer;
+}
+
+.decision-combinations button[aria-pressed="true"] {
+  border-color: rgba(124, 242, 194, 0.62);
+  background: rgba(124, 242, 194, 0.08);
+}
+
+.decision-combinations svg,
+.decision-combination-empty {
+  width: 100%;
+  aspect-ratio: 3 / 5;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.decision-combinations span {
+  display: grid;
+  gap: 2px;
+  font-size: 0.75rem;
+}
+
+.decision-combinations small {
+  color: var(--muted);
+}
