@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 — HD retailer images in Similar
+
+- Request every Similar product image at 1200px instead of the retailer's thumbnail (Next 180px, Zara 560px, Adidas 500px, Puma 600px, Nike 300px), in the app and in the retailer refresh job, so cards stay sharp on high-density phone screens. CI now fails if a thumbnail-sized image is shipped.
+
 ## 2026-12-05 — Account privacy and release acceptance
 
 - Add account data downloads with private photos and confirmed account deletion with retryable Storage cleanup. Apply the account privacy migration to enable the cloud actions.

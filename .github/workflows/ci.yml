@@ -60,6 +60,9 @@ jobs:
           node scripts/test_personal_wardrobe.cjs
           node scripts/test_photo_cleanup.cjs
 
+      - name: Validate Similar retailer images are HD
+        run: npm run test:retailer-images
+
       - name: Build application
         run: npm run build
 
