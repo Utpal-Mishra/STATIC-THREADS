@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -28,7 +28,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -102,7 +102,7 @@ jobs:
 
       - name: Save mannequin chat screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chat-mannequin-qa
           path: /tmp/static-threads-chat-visuals/*.png
@@ -110,7 +110,7 @@ jobs:
 
       - name: Save chat screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: outfit-chat-qa
           path: /tmp/static-threads-chat-qa/*.png
@@ -118,7 +118,7 @@ jobs:
 
       - name: Save navigation screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mobile-navigation-qa
           path: /tmp/mobile-dock-qa/*.png
@@ -128,10 +128,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -149,8 +149,8 @@ jobs:
       NEXT_PUBLIC_OUTFIT_VISUALS_ENABLED: "true"
       NEXT_PUBLIC_OUTFIT_IMPORT_ENABLED: "true"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Install dependencies
@@ -190,7 +190,7 @@ jobs:
           node scripts/check_closet_integrations.cjs
       - name: Save account QA screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: account-auth-qa
           path: /tmp/static-threads-auth-qa/*.png
@@ -211,7 +211,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify actual outfit-event RLS enforcement
         env:
           PGPASSWORD: ci-test-password
