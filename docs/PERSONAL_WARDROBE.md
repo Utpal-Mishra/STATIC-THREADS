@@ -22,6 +22,12 @@ Priorities 2 and 3 add `/wardrobe/`, linked from Account and the existing My clo
 - Explicit deletion marks the item unavailable first, then removes tracked objects through the Storage API, confirms their absence, and only then deletes photo/garment metadata. Failed cleanup stays visible as Deletion pending with Retry deletion. Reservations and Storage-policy locks serialize upload metadata against cleanup. Storage physical-blob deletion is performed through the API, never by direct SQL deletion of real `storage.objects` rows. Historical outfit events are retained and can reference a removed garment. Account export and deletion are described in [Private beta acceptance](RELEASE_ACCEPTANCE.md).
 - The existing personal chatbot reads available confirmed wardrobe records. Deleted/pending-deletion rows are excluded. Existing approved catalogue images are not assigned to personal items by name.
 
+## Mannequin instead of photos
+
+A piece without a photo is drawn on a mannequin in the browser from its saved category, garment type, name and colour (`lib/garment-mannequin.ts`, `components/GarmentMannequin.tsx`). No photo of a person is needed, read, sent or stored, and no AI service or migration is involved. The same mannequin appears in outfit photo import, My outfits and planner outfits that have no catalogue board.
+
+The drawing is a simplified front view. It does not reproduce logos, prints, exact shade, fabric or fit. One garment is drawn per body position; other pieces, and types with no drawn shape, are listed under the mannequin where they apply. Unrecognised colours use a neutral grey with a prompt to add a colour. An item photo remains optional and takes priority for that piece; removing it restores the mannequin.
+
 ## Tests and limits
 
 - `node scripts/test_personal_wardrobe.cjs`: pinned token, abort/account scope, safe signed URL, missing setup, conflict/offline/foreign-owner and ambiguous-attach contracts.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Clothing on a mannequin, no personal photo needed
+
+- Draw each personal wardrobe piece on a mannequin from its saved category, type and colour. Item photos are now optional and tucked away; removing one brings the mannequin back.
+- Show the reviewed pieces on a mannequin in outfit photo import, and state that the photo itself is never saved.
+- Show saved outfits, favourites, wear history and planner outfits without a catalogue board on the same mannequin. Pieces that cannot be drawn are listed.
+
 ## 2026-12-21 — Security hardening and Next.js 16
 
 - Upgrade Next.js 14.2.31 to 16.5.3 and React 18 to 19. `npm audit` now reports no known vulnerabilities (was 1 critical, 1 high).

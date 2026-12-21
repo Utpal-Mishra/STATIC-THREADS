@@ -61,3 +61,14 @@
 .outfit-library-grid { margin-top:1rem; }
 .outfit-library-grid ul { padding-left:1.25rem; }
 .outfit-library-grid li + li { margin-top:.35rem; }
+.garment-mannequin { margin:0; width:100%; min-width:0; }
+.garment-mannequin svg { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:16px; background:radial-gradient(circle at 50% 38%,#3c4441 0%,#1e2423 58%,#121716 100%); }
+.garment-mannequin figcaption { display:grid; gap:.25rem; margin-top:.5rem; font-size:.75rem; line-height:1.5; color:#b4c6be; overflow-wrap:anywhere; }
+.personal-photo .garment-mannequin { position:relative; height:100%; }
+.personal-photo .garment-mannequin svg { height:100%; border-radius:0; }
+.personal-photo .garment-mannequin figcaption { position:absolute; inset:auto 0 0; margin:0; padding:.5rem; background:rgba(8,14,12,.82); }
+.personal-photo-options { margin:.9rem 0 .4rem; font-size:.8rem; color:#c2d6ce; }
+.personal-photo-options summary { cursor:pointer; min-height:32px; }
+.outfit-library-grid .garment-mannequin { margin:.6rem 0; }
+.import-mannequin { max-width:360px; margin:20px 0; }
+.chat-outfit-visuals .garment-mannequin { margin-top:10px; }
