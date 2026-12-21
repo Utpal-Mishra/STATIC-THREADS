@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21 — Security hardening and Next.js 16
+
+- Upgrade Next.js 14.2.31 to 16.5.3 and React 18 to 19. `npm audit` now reports no known vulnerabilities (was 1 critical, 1 high).
+- Replace the removed `next lint` with ESLint 9 flat config (`npm run lint`).
+- Turn on Dependabot for npm, GitHub Actions and Python requirements. Major versions stay manual and nothing auto-merges.
+- The retailer refresh job no longer pushes to main. It runs read-only, installs from the lockfile and opens a `bot/retailer-refresh` PR for review.
+- CI and Pages builds install with `npm ci`; CI runs with read-only token permissions.
+
 ## 2026-12-05 — Account privacy and release acceptance
 
 - Add account data downloads with private photos and confirmed account deletion with retryable Storage cleanup. Apply the account privacy migration to enable the cloud actions.
