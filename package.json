@@ -14,7 +14,7 @@
     "test:rush-hour": "tsc lib/rush-hour.ts lib/outfit-import.ts lib/outfit-planner.ts --outDir /tmp/static-threads-rush-tests --target ES2022 --module commonjs --skipLibCheck && node scripts/test_rush_hour.cjs && node scripts/test_rush_auth_scope.cjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.118.0",
+    "@supabase/supabase-js": "2.120.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
