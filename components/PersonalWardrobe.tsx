@@ -6,6 +6,7 @@ const PhotoCleanup = dynamic(() => import("@/components/PhotoCleanup").then(m =>
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { GarmentMannequin } from "@/components/GarmentMannequin";
+import { PrivatePurchaseBridge } from "@/components/PrivatePurchaseBridge";
 import { clothingCategories } from "@/lib/outfit-import";
 import { emptyDraft, personalSession, WardrobeError, type ItemDraft, type PersonalItem, type PrivatePhoto } from "@/lib/personal-wardrobe";
 
@@ -88,6 +89,7 @@ function WardrobeManager({ userId }: { userId: string }) {
   const conflict = editLatest && editLatest.revision !== editor?.revision;
   return <>
     <div className="personal-toolbar"><p>Private to your account. Changes sync on opening, returning to this tab and every 45 seconds while visible.</p><div className="personal-actions"><button disabled={busy || !ready} onClick={() => openEditor()}>Add clothing</button><button className="secondary" disabled={busy || loading} onClick={() => { if (lifetime.current) void reload(lifetime.current.signal, page); }}>Retry sync</button></div></div>
+    <PrivatePurchaseBridge key={userId} userId={userId} />
     <ExistingClosetImport userId={userId} onChange={() => { if (lifetime.current) void reload(lifetime.current.signal, page); }} />
     {photoDraft ? <PhotoCleanup file={photoDraft.file} onClose={() => setPhotoDraft(null)} onSave={async file => { const saved = await run(async api => { await api.upload(photoDraft.item, file); await cleanup(api, photoDraft.item); return "Photo saved privately to your account."; }); if (saved) setPhotoDraft(null); return saved; }} /> : null}
     <p className="personal-sync" role="status">{busy ? "Saving changes…" : loading ? "Loading your wardrobe…" : synced ? `Last synced ${synced}` : "Not synced yet"}</p>

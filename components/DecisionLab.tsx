@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { projectedCostPerWear, retailerProductKey } from "@/lib/purchase-check";
+import { projectedCostPerWear, retailerProductKey, purchaseEvidence } from "@/lib/purchase-check";
+import { PurchaseBridge } from "@/components/PurchaseBridge";
 import { MannequinGallery } from "@/components/MannequinGallery";
 import { FrontViewBackground } from "@/components/FrontViewBackground";
 import { recommendationMannequin, type MannequinBoard } from "@/lib/outfit-visuals";
@@ -21,33 +22,9 @@ const outfitPreference: Record<OccasionLabel, string[]> = {
   Casual: ["weekend-ease", "green-grey-tonal", "utility-travel", "layered-neutral"]
 };
 
-function duplicateRisk(catalog: WardrobeCatalog, category: string, colour: string) {
-  const normalizedCategory = category.replace("shirt", "shirts").replace("trousers", "trousers").replace("shorts", "shorts");
-  const targetColours = colour.toLowerCase().split(/\s*\/\s*|\s+or\s+/);
-  const similar = catalog.items.filter((item) => {
-    const categoryHit = item.category === normalizedCategory || item.subcategory.toLowerCase().includes(category.replace("overshirt", "shirt"));
-    const colourHit = targetColours.some((tone) => item.primaryColour.toLowerCase().includes(tone.trim()));
-    return categoryHit && colourHit;
-  });
-  return Math.min(100, similar.length * 32);
-}
-
 function parseEuro(priceLabel: string) {
-  const match = priceLabel.match(/€\s?([0-9]+(?:\.[0-9]+)?)/);
+  const match = priceLabel.trim().match(/^€\s?([0-9]+(?:\.[0-9]{1,2})?)$/);
   return match ? Number(match[1]) : null;
-}
-
-function wardrobeValue(match: number, pairCount: number, duplicate: number, price: number | null) {
-  const newOutfits = Math.max(1, Math.round(pairCount * (1 + match / 100) - duplicate / 35));
-  const utility = Math.round(Math.max(0, Math.min(100, match * 0.58 + Math.min(pairCount * 9, 27) - duplicate * 0.28 + (price && price <= 40 ? 7 : 0))));
-  const costPerOutfit = price ? price / newOutfits : null;
-  return { newOutfits, utility, costPerOutfit };
-}
-
-function verdict(score: number, duplicate: number, price: number | null) {
-  if (score >= 82 && duplicate < 45) return { label: "BUY", tone: "buy", copy: "Adds useful combinations without strongly duplicating what you already own." };
-  if (score >= 68 || (price && price > 60)) return { label: "WAIT", tone: "wait", copy: "Good fit, but wait for a better price or confirm it unlocks enough new outfits." };
-  return { label: "SKIP", tone: "skip", copy: "Your wardrobe already covers most of this job, so the marginal value is limited." };
 }
 
 function itemLabel(item: WardrobeItem | undefined) {
@@ -104,11 +81,14 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
   const mannequin = selected.board;
 
   const suggestion = shopSuggestions.find((entry) => entry.id === productId) ?? shopSuggestions[0];
-  const duplicate = suggestion ? duplicateRisk(catalog, suggestion.category, suggestion.colour) : 0;
-  const price = suggestion ? parseEuro(suggestion.priceLabel) : null;
-  const value = suggestion ? wardrobeValue(suggestion.match, suggestion.pairsWith.length, duplicate, price) : null;
+  const purchaseItems = useMemo(() => catalog.items.map(item => ({id:item.id,name:item.name,category:item.category,subcategory:item.subcategory,colour:item.primaryColour,status:item.status})), [catalog.items]);
+  const price = suggestion?.sourceType === "product" ? parseEuro(suggestion.priceLabel) : null;
+  const source = suggestion?.sourceType === "category" ? "range" : suggestion?.refreshStatus !== "live" ? "stale" : "recorded";
+  const evidence = suggestion ? purchaseEvidence(purchaseItems, {category:suggestion.category,colour:suggestion.colour,price,expectedWears,budget:null,complete:true,source}) : null;
   const costPerWear = projectedCostPerWear(price, expectedWears);
-  const decision = value ? verdict(value.utility, duplicate, price) : null;
+  const decision = evidence ? { label: evidence.verdict, tone: evidence.verdict === "SKIP" ? "skip" : "wait", copy:evidence.reason } : null;
+  const recordedPairs = suggestion?.pairsWith.flatMap(id => { const item = byId.get(id); return item?.status === "available" ? [item] : []; }) ?? [];
+
 
   return (
     <section className="decision-lab" id="decision-lab" aria-labelledby="decision-lab-heading">
@@ -180,7 +160,7 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
           <div className="decision-actions"><button type="button" disabled={combinations.length < 2} onClick={() => setChoice((index) => (index + 1) % combinations.length)}>Give me another direction</button><span>{outfit.mood}</span></div>
         </article>
 
-        {suggestion && value && decision ? (
+        {suggestion && evidence && decision ? (
           <article className="decision-panel purchase-panel">
             <div className="decision-panel-head">
               <div>
@@ -212,10 +192,10 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
               </form>
             </details>
             <div className="value-metrics">
-              <div><span>Wardrobe fit</span><strong>{suggestion.match}%</strong></div>
-              <div><span>Utility score</span><strong>{value.utility}/100</strong></div>
-              <div><span>Estimated new outfits</span><strong>+{value.newOutfits}</strong></div>
-              <div><span>Duplicate risk</span><strong>{duplicate}%</strong></div>
+              <div><span>Curated style match</span><strong>{suggestion.match}%</strong></div>
+              <div><span>Same type and colour</span><strong>{evidence.duplicates.length}</strong></div>
+              <div><span>Possible pairings</span><strong>{evidence.compatible.length}</strong></div>
+              <div><span>Recorded partners available</span><strong>{recordedPairs.length}</strong></div>
             </div>
 
             <div className="purchase-summary">
@@ -224,7 +204,7 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
                 <h4>{suggestion.name}</h4>
                 <p>{suggestion.priceLabel} · {suggestion.colour}</p>
               </div>
-              {value.costPerOutfit ? <strong>≈ €{value.costPerOutfit.toFixed(2)} / new outfit</strong> : null}
+              <small>Last checked: {suggestion.checkedAt} · {source === "stale" ? "Refresh unavailable" : source === "range" ? "Category only" : "Recorded listing"}</small>
             </div>
 
             {price !== null && suggestion.sourceType === "product" && <label className="product-select">
@@ -236,13 +216,14 @@ export function DecisionLab({ catalog }: { catalog: WardrobeCatalog }) {
             <p className="decision-explanation">{suggestion.reason}</p>
             <div className="pairs-preview">
               <span>Already pairs with</span>
-              {suggestion.pairsWith.slice(0, 3).map((id) => <small key={id}>{itemLabel(byId.get(id))}</small>)}
+              {recordedPairs.slice(0, 3).map(item => <small key={item.id}>{itemLabel(item)}</small>)}
             </div>
             <a className="shop-link" href={suggestion.href} target="_blank" rel="noreferrer">View retailer product <span aria-hidden="true">↗</span></a>
-            <small className="checked-at">Decision score is an MVP heuristic using wardrobe fit, duplicate risk, compatible pieces and current listed price.</small>
+            <small className="checked-at">Demo wardrobe only. Possible pairings are pieces, not verified new outfits. Listed prices and stock must be checked at the retailer.</small>
           </article>
         ) : null}
       </div>
+      <div style={{marginTop:16}}><PurchaseBridge items={purchaseItems} complete scope="Demo wardrobe" /></div>
     </section>
   );
 }
