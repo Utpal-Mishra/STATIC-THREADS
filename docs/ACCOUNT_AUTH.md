@@ -5,7 +5,7 @@ Priority 1 adds email magic-link sign-in using Supabase Auth, while leaving the 
 ## Deployment configuration
 
 1. Use a Supabase project with Email authentication enabled. Configure production mail delivery and the desired sign-up/rate-limit settings.
-2. The Pages build uses the hosted project `ztsxsstkbclgwjfgekje` and its **publishable** key, set as defaults in `.github/workflows/deploy-pages.yml`. GitHub Actions secrets `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` override them when set. Never use a service-role or `sb_secret_` key in these variables.
+2. The Pages build uses the hosted project `kkcggkuxsqhhpbnzfcme` and its **publishable** key, set as defaults in `.github/workflows/deploy-pages.yml`. GitHub Actions secrets `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` override them when set. Never use a service-role or `sb_secret_` key in these variables.
 3. In Supabase Auth URL Configuration, set the site URL to the deployed app and allow its exact account callback, including base path and trailing slash: `https://utpal-mishra.github.io/STATIC-THREADS/account/`. Add `http://localhost:3000/account/` only for local development as needed. Custom domains need their own exact callback.
 4. Keep the magic-link email template using `{{ .ConfirmationURL }}`. The SDK supplies `emailRedirectTo`; do not replace the confirmation link with an unverified redirect.
 5. Rebuild/deploy: Next.js embeds public configuration at build time. Missing or invalid configuration keeps the account page in demo mode.

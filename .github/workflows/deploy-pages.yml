@@ -27,8 +27,8 @@ jobs:
       # Hosted Supabase project. Both values are public by design (they ship in the
       # static bundle); RLS is the access boundary. Repo secrets override them if set.
       # Never put a service_role / sb_secret_ key here.
-      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://ztsxsstkbclgwjfgekje.supabase.co' }}
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_BnlFZcSd7MWQLNcJdOVddg_Hnldz16h' }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://kkcggkuxsqhhpbnzfcme.supabase.co' }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_1VXQeSEngkXTVWi5ROdZ_g_DriH-sVV' }}
 
     steps:
       - name: Checkout repository
