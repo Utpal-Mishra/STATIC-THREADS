@@ -1,0 +1,9 @@
+# Purchase intelligence foundation
+
+The Decide section and authenticated wardrobe provide a manual purchase check. The public check uses the labelled demonstration catalogue. The private check loads owner-scoped metadata using the existing authenticated wardrobe service on explicit request (up to 200 garments); no photos, product URLs, or garment metadata are sent to an AI provider. A capped snapshot is marked partial and the decision requires review. Refresh after wardrobe changes.
+
+The shared pure `purchaseEvidence` function normalises known categories, identifies same-type and same-colour alternatives, excludes unavailable pieces from possible pairings, respects an optional budget, and calculates projected cost per wear only from valid inputs. Unknown categories, incomplete data, stale or range-only listings, absent prices and missing colours prevent a positive recommendation. Possible pairings are garment counts, not generated or guaranteed outfits. The curated product check still exposes recorded matching evidence and source date. No live stock or size claim is made.
+
+This is deterministic retrieval and decision support, not an LLM or RAG service. A future retrieval or MCP adapter should call the same narrow tool contract only after verified identity, obtain current owner-scoped records server-side, return minimal evidence IDs and summaries, and avoid sending private images or exact account metadata. Any write must require explicit user confirmation. No administrative database access should be exposed.
+
+Acceptance: the existing CI purchase-check tests cover garment normalisation, duplicate exclusion, availability, stale/range data, incomplete snapshot, budget, missing information and cost per wear. Validate the public manual flow and the private flow with synthetic test accounts, including sign-out and cross-account isolation.
