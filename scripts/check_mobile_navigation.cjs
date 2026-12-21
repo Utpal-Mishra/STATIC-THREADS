@@ -99,11 +99,25 @@ async function until(check, message) {
     await decide.getByLabel('Build around').selectOption({ label: 'Cream Pocket Tee' });
     const utility = decide.getByRole('region', { name: /Utility Travel.*mannequin views/ });
     await utility.getByRole('img', { name: /Front$/ }).waitFor();
+    // Every recommended combination, including ones without a dedicated board, is shown on a mannequin.
     await decide.getByLabel('Build around').selectOption({ label: 'Taupe Tee' });
-    await decide.getByText('A mannequin preview isn’t available for this outfit yet.', { exact: true }).waitFor();
+    await decide.getByRole('region', { name: /Dark Earth City.*mannequin views/ }).getByRole('img', { name: /Front$/ }).waitFor();
     await occasion.selectOption('Office');
-    await decide.getByText('A mannequin preview isn’t available for this outfit yet.', { exact: true }).waitFor();
-    assert.equal(await decide.locator('.decision-mannequin').count(), 0);
+    await decide.getByRole('region', { name: /Dark Earth City.*mannequin views/ }).getByRole('img', { name: /Front$/ }).waitFor();
+    assert.equal(await decide.getByText('A mannequin preview isn’t available for this outfit yet.', { exact: true }).count(), 0);
+    await anchor.selectOption('none');
+    for (const [label, looks] of [
+      ['Weekend', ['Weekend Ease', 'Layered Neutral', 'Utility Travel', 'Green Grey Tonal']],
+      ['Dinner', ['City Minimal', 'Layered Neutral', 'Dark Earth City']]
+    ]) {
+      await occasion.selectOption(label);
+      const combinations = decide.locator('.decision-combinations > button');
+      assert.deepEqual(await combinations.locator('strong').allTextContents(), looks);
+      assert.equal(await combinations.locator(':scope > svg').count(), looks.length);
+      await combinations.nth(looks.length - 1).click();
+      await decide.getByRole('region', { name: new RegExp(looks[looks.length - 1] + '.*mannequin views') }).getByRole('img', { name: /Front$/ }).waitFor();
+    }
+    await occasion.selectOption('Office');
     await anchor.selectOption({ label: 'Black Tee' });
     await decide.getByRole('region', { name: /City Minimal.*mannequin views/ }).getByRole('img', { name: /Front$/ }).waitFor();
     // Scroll without using a dock link to check the live section indicator.
