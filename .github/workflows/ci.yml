@@ -5,6 +5,12 @@ on:
   push:
     branches:
       - main
+  # Lets the founder run checks on bot branches (e.g. bot/retailer-refresh),
+  # whose PRs do not trigger workflows on their own.
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   application:
@@ -19,7 +25,7 @@ jobs:
           node-version: 22
 
       - name: Install frontend dependencies
-        run: npm install
+        run: npm ci --no-audit --no-fund
 
       - name: Set up Python
         uses: actions/setup-python@v5
