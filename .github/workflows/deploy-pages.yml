@@ -24,8 +24,11 @@ jobs:
       NEXT_PUBLIC_SALE_FEED_ENABLED: ${{ vars.SALE_FEED_ENABLED }}
       NEXT_PUBLIC_OUTFIT_IMPORT_ENABLED: ${{ vars.NEXT_PUBLIC_OUTFIT_IMPORT_ENABLED }}
       NEXT_PUBLIC_OUTFIT_VISUALS_ENABLED: ${{ vars.NEXT_PUBLIC_OUTFIT_VISUALS_ENABLED }}
-      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      # Hosted Supabase project. Both values are public by design (they ship in the
+      # static bundle); RLS is the access boundary. Repo secrets override them if set.
+      # Never put a service_role / sb_secret_ key here.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://ztsxsstkbclgwjfgekje.supabase.co' }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_BnlFZcSd7MWQLNcJdOVddg_Hnldz16h' }}
 
     steps:
       - name: Checkout repository
