@@ -1,10 +1,11 @@
 # Changelog
 
-## 2026-12-21 — Clothing on a mannequin, no personal photo needed
+## 2026-12-22 — Clothing on the five-pose mannequin, no personal photo needed
 
-- Draw each personal wardrobe piece on a mannequin from its saved category, type and colour. Item photos are now optional and tucked away; removing one brings the mannequin back.
-- Show the reviewed pieces on a mannequin in outfit photo import, and state that the photo itself is never saved.
-- Show saved outfits, favourites, wear history and planner outfits without a catalogue board on the same mannequin. Pieces that cannot be drawn are listed.
+- Show each personal wardrobe piece on the photographed mannequin in five poses. Tops show the upper half, bottoms the lower half, and dresses and long coats the whole mannequin. Item photos are now optional and tucked away.
+- Add five-pose images for a sweater, long coat, dress, shorts and skirt.
+- Use the same mannequin in outfit photo import, saved outfits, favourites, wear history and planner outfits without a catalogue board. State that an imported outfit photo is never saved.
+- Label a picture as the closest one when the garment type or shade differs, and say so when there is no picture for a type.
 
 ## 2026-12-21 — Security hardening and Next.js 16
 

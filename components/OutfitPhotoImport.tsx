@@ -102,7 +102,7 @@ function ImportSession({ userId }: { userId: string | null }) {
           <button type="button" onClick={() => { setItems(old => old.filter(value => value.id !== item.id)); setReviewed(false); setConfirmed([]); }}>Remove piece</button>
         </fieldset>
       </article>)}</div>
-      {selected.length ? <div className="import-mannequin"><h3>On the mannequin</h3><GarmentMannequin label="Mannequin" note pieces={selected.map(item => ({ name: item.name, category: item.category, subcategory: item.detail, colour: item.colour }))} /></div> : null}
+      {selected.length ? <div className="import-mannequin"><h3>On the mannequin</h3><GarmentMannequin pieces={selected.map(item => ({ name: item.name, category: item.category, subcategory: item.detail, colour: item.colour }))} /></div> : null}
       <p>{selected.length} unique selected piece(s). Identical reviewed entries in the same photo are combined. Check for the same clothing imported from other photos yourself.</p>
       <label className="import-review"><input type="checkbox" checked={reviewed} disabled={busy} onChange={e => setReviewed(e.target.checked)} /> I have checked the selected names, categories and crops.</label>
       <div className="import-buttons"><button type="button" disabled={!ready} onClick={() => { setConfirmed(selected); setMessage(`${selected.length} piece(s) kept in this tab only. They will disappear when you leave or clear this page.`); }}>Keep selected in this session</button><button type="button" disabled={!ready || !userId} onClick={() => void save()}>Save selected to my wardrobe</button></div>

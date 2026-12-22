@@ -188,7 +188,7 @@ function testSession() {
       assert.equal(writes.at(-1).action, 'worn');
       dataMode = 'changed';
       await dialog.getByRole('button', { name: 'Another option', exact: true }).click();
-      await dialog.getByText('Replacement dress', { exact: true }).waitFor();
+      await dialog.getByRole('list').getByText('Replacement dress', { exact: true }).waitFor();
       assert.deepEqual(await dialog.locator('.outfit-chat-outfit li strong').allTextContents(), ['Replacement dress', 'Private shoes']);
       await dialog.getByText('From your private wardrobe. Mannequin previews are illustrative.', { exact: true }).waitFor();
       dataMode = 'error';
@@ -199,7 +199,7 @@ function testSession() {
       dataMode = 'changed';
       await dialog.getByRole('button', { name: 'Retry wardrobe' }).click();
       await dialog.getByRole('button', { name: 'Send', exact: true }).click();
-      await dialog.getByText('Replacement dress', { exact: true }).waitFor();
+      await dialog.getByRole('list').getByText('Replacement dress', { exact: true }).waitFor();
       // Source switches cannot retain private suggestions in demo mode.
       await dialog.getByRole('button', { name: 'Try demo wardrobe' }).click();
       await dialog.getByText('Demo Wardrobe', { exact: true }).waitFor();

@@ -136,7 +136,7 @@ function AccountOutfits({ userId }: { userId: string }) {
       {visible.map(entry => <article className="personal-card personal-content" key={entry.id}>
         <h2>{entry.occasion || "Outfit"}</h2>
         <p><time dateTime={entry.created_at}>{dateFormat.format(new Date(entry.created_at))}</time></p>
-        {entry.item_ids.some(id => pieces[id]) ? <GarmentMannequin label="Mannequin" pieces={entry.item_ids.flatMap(id => pieces[id] ?? [])} /> : null}
+        {entry.item_ids.some(id => pieces[id]) ? <GarmentMannequin pieces={entry.item_ids.flatMap(id => pieces[id] ?? [])} /> : null}
         <ul>{entry.item_ids.map(id => <li key={id}>{pieces[id]?.name ?? "Piece no longer in wardrobe"}</li>)}</ul>
         {entry.action === "saved" ? <div className="personal-actions">
           <button type="button" className="secondary" disabled={busy || loading || entry.item_ids.some(id => !pieces[id])} onClick={() => void change(entry, "favourite")}>Add to favourites</button>

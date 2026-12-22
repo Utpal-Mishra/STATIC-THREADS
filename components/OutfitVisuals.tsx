@@ -49,7 +49,7 @@ export function OutfitVisuals({ outfit, brief }: { outfit: Outfit; brief: Brief 
   }
   return <div className="chat-outfit-visuals">
     {catalogue && !catalogueUnavailable ? <MannequinGallery board={catalogue} onUnavailable={() => setCatalogueUnavailable(true)} /> : <>
-      <GarmentMannequin label="Mannequin" note pieces={outfit.items} />
+      <GarmentMannequin pieces={outfit.items} />
       <button type="button" className="chat-web-outfit-button" disabled={status === "searching" || busy.current} onClick={() => setConfirm(true)}>Suggest top 5 outfits from the web</button>
       {confirm ? <div className="chat-web-consent">
         <p>Search for up to five sourced outfit ideas and generate a five-view mannequin interpretation for each suitable result?</p>
