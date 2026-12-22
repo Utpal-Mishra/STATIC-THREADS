@@ -1,3 +1,4 @@
+import type { MannequinPiece } from "@/lib/garment-mannequin";
 import { verifiedWardrobeRequest } from "@/lib/personal-wardrobe";
 
 export type OutfitAction = "saved" | "liked" | "worn";
@@ -64,11 +65,11 @@ export async function outfitLibrary(userId: string, signal: AbortSignal) {
       const ids = [...new Set(entries.flatMap(entry => entry.item_ids))];
       const batches = [];
       for (let i = 0; i < ids.length; i += 50) {
-        batches.push(ownedRows(`/rest/v1/wardrobe_items?select=id,user_id,name,status&${owner}&deleted_at=is.null&id=in.(${ids.slice(i, i + 50).join(",")})`));
+        batches.push(ownedRows(`/rest/v1/wardrobe_items?select=id,user_id,name,category,subcategory,primary_colour,status&${owner}&deleted_at=is.null&id=in.(${ids.slice(i, i + 50).join(",")})`));
       }
-      const pieces = (await Promise.all(batches)).flat();
-      const names = Object.fromEntries(pieces.filter(row => UUID.test(row.id) && typeof row.name === "string").map(row => [row.id, row.name as string]));
-      return { entries, names, next: rows.length > PAGE_SIZE ? entries.at(-1) : undefined };
+      const wardrobe = (await Promise.all(batches)).flat();
+      const pieces: Record<string, MannequinPiece> = Object.fromEntries(wardrobe.filter(row => UUID.test(row.id) && typeof row.name === "string").map(row => [row.id, { name: row.name, category: String(row.category || "other"), subcategory: String(row.subcategory || ""), colour: String(row.primary_colour || "") }]));
+      return { entries, pieces, next: rows.length > PAGE_SIZE ? entries.at(-1) : undefined };
     },
     async record(action: OutfitAction, itemIds: string[], occasion: string, wearId?: string) {
       const ids = canonicalIds(itemIds);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Clothing on the five-pose mannequin, no personal photo needed
+
+- Show each personal wardrobe piece on the photographed mannequin in five poses. Tops show the upper half, bottoms the lower half, and dresses and long coats the whole mannequin. Item photos are now optional and tucked away.
+- Add five-pose images for a sweater, long coat, dress, shorts and skirt.
+- Use the same mannequin in outfit photo import, saved outfits, favourites, wear history and planner outfits without a catalogue board. State that an imported outfit photo is never saved.
+- Label a picture as the closest one when the garment type or shade differs, and say so when there is no picture for a type.
+
 ## 2026-12-21 — Security hardening and Next.js 16
 
 - Upgrade Next.js 14.2.31 to 16.5.3 and React 18 to 19. `npm audit` now reports no known vulnerabilities (was 1 critical, 1 high).

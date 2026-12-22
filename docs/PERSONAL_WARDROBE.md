@@ -22,6 +22,14 @@ Priorities 2 and 3 add `/wardrobe/`, linked from Account and the existing My clo
 - Explicit deletion marks the item unavailable first, then removes tracked objects through the Storage API, confirms their absence, and only then deletes photo/garment metadata. Failed cleanup stays visible as Deletion pending with Retry deletion. Reservations and Storage-policy locks serialize upload metadata against cleanup. Storage physical-blob deletion is performed through the API, never by direct SQL deletion of real `storage.objects` rows. Historical outfit events are retained and can reference a removed garment. Account export and deletion are described in [Private beta acceptance](RELEASE_ACCEPTANCE.md).
 - The existing personal chatbot reads available confirmed wardrobe records. Deleted/pending-deletion rows are excluded. Existing approved catalogue images are not assigned to personal items by name.
 
+## Mannequin instead of photos
+
+A piece without a photo is shown on the five-pose photographed mannequin (`lib/garment-mannequin.ts`, `components/GarmentMannequin.tsx`). The saved category, garment type, name and colour pick the closest existing picture: tops, shirts, knitwear and jackets show the upper half, bottoms the lower half, and dresses and long coats the whole mannequin. No photo of a person is needed, read, sent or stored, and there is no runtime AI service or migration. The same mannequin appears in outfit photo import, My outfits and planner outfits that have no catalogue board, one tile per piece.
+
+These are illustrative pictures, not the owner's garment: logos, prints, cut and exact shade are not reproduced. When the garment type or shade differs, the card says "Closest picture". Sweaters, long coats, dresses, shorts and skirts have one colour each. Kurtas, saris, jumpsuits, matching sets, boots, bags, scarves, ties and belts have no picture yet and the card says so. An item photo remains optional and takes priority for that piece; removing it restores the mannequin.
+
+Pictures are listed in `data/*-image-sets.json`. After adding a board, run `python3 scripts/build_mannequin_boards.py` to make the light copies in `public/lookbooks/mannequin/v1` that the cards load.
+
 ## Tests and limits
 
 - `node scripts/test_personal_wardrobe.cjs`: pinned token, abort/account scope, safe signed URL, missing setup, conflict/offline/foreign-owner and ambiguous-attach contracts.

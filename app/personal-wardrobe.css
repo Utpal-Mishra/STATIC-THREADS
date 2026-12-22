@@ -61,3 +61,28 @@
 .outfit-library-grid { margin-top:1rem; }
 .outfit-library-grid ul { padding-left:1.25rem; }
 .outfit-library-grid li + li { margin-top:.35rem; }
+.personal-photo:has(.garment-mannequin) { aspect-ratio:auto; display:block; }
+.garment-mannequin { container-type:inline-size; width:100%; min-width:0; color:#b4c6be; }
+.mannequin-pieces { display:grid; gap:10px; }
+.garment-mannequin[data-count=many] .mannequin-pieces { grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr)); }
+.mannequin-piece { margin:0; min-width:0; }
+.mannequin-frame { aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:14px; background:#111416; text-align:center; }
+.mannequin-frame p { margin:0; padding:1rem; font-size:.8rem; line-height:1.5; }
+.personal-photo .mannequin-frame { border-radius:0; }
+.mannequin-crop { display:block; position:relative; overflow:hidden; height:100%; max-width:100%; }
+.garment-mannequin .mannequin-crop img { position:absolute; max-width:none; min-height:0; object-fit:fill; }
+.mannequin-crop[data-narrow] { -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+.mannequin-piece figcaption { display:grid; gap:.15rem; padding:.45rem .2rem 0; font-size:.75rem; line-height:1.45; overflow-wrap:anywhere; text-align:left; }
+.mannequin-piece figcaption strong { color:#eaf4ef; font-weight:600; }
+.personal-photo .mannequin-piece figcaption { padding:.5rem .75rem 0; }
+.mannequin-poses { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin-top:8px; }
+.personal-photo .mannequin-poses { padding:0 .6rem; }
+.garment-mannequin .mannequin-poses button { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; align-content:center; gap:3px; min-width:0; min-height:44px; padding:3px; border:1px solid transparent; border-radius:9px; background:#17201d; color:#b4c6be; font-size:clamp(.56rem,2.6cqi,.7rem); letter-spacing:-.01em; font-weight:500; line-height:1.3; cursor:pointer; }
+.garment-mannequin .mannequin-poses button[aria-pressed=true] { border-color:#88f1c6; color:#eaf4ef; }
+.mannequin-thumb { position:relative; display:block; width:100%; aspect-ratio:4/5; overflow:hidden; border-radius:6px; background:#111416; }
+.personal-photo-options { margin:.9rem 0 .4rem; font-size:.8rem; color:#c2d6ce; }
+.personal-photo-options summary { cursor:pointer; min-height:32px; }
+.outfit-library-grid .garment-mannequin { margin:.6rem 0; }
+.import-mannequin { max-width:560px; margin:20px 0; }
+.chat-outfit-visuals .garment-mannequin { margin-top:10px; }
+.mannequin-thumb .mannequin-crop { position:absolute; top:0; left:50%; transform:translateX(-50%); }
