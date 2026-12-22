@@ -228,14 +228,14 @@ function testSession() {
         const second = await device.newPage();
         await second.goto(base + 'outfits/');
         await second.getByRole('button', { name: 'Favourites', exact: true }).click();
-        await second.getByText('Private dresses', { exact: true }).waitFor();
+        await second.getByRole('list').getByText('Private dresses', { exact: true }).waitFor();
         assert.ok(await second.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.getByRole('button', { name: 'Unsave outfit', exact: true }).click();
         await page.getByText('Outfit unsaved.', { exact: true }).waitFor();
         await second.getByRole('button', { name: 'Saved outfits', exact: true }).click();
         await second.getByText('Save an outfit from the planner to see it here.', { exact: true }).waitFor();
         await second.getByRole('button', { name: 'Wear history', exact: true }).click();
-        await second.getByText('Private dresses', { exact: true }).waitFor();
+        await second.getByRole('list').getByText('Private dresses', { exact: true }).waitFor();
         assert.equal(await second.getByRole('article').count(), 1);
         await second.getByRole('button', { name: 'Favourites', exact: true }).click();
         await second.getByRole('button', { name: 'Remove favourite', exact: true }).click();
