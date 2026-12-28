@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment: supabase-production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Import authorised offer snapshot
         env:
           SALE_FEED_URL: ${{ secrets.SALE_FEED_URL }}

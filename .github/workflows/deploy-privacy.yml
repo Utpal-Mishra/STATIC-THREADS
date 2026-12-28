@@ -9,7 +9,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Apply account privacy functions
         env:
           PGDATABASE: ${{ secrets.SUPABASE_DB_URL }}
