@@ -36,6 +36,18 @@ for (const [category, name] of [['jackets', 'Camel long coat'], ['dresses', 'Bla
 // The nearest colour is chosen, and anything that is not the same type and shade is flagged.
 assert.deepEqual([look('shirts', 'Shirt', 'Navy').shows, look('shirts', 'Shirt', 'Navy').exact], ['navy shirt', true]);
 assert.equal(look('tops', 'Black tee', 'Unknown').shows, 'black t-shirt', 'A colour in the name is used when the colour is not set');
+// Every colour of the five garment boards is on disk, listed once, and found by its own colour name.
+const garmentBoards = require('../data/garment-image-sets.json');
+const garmentPieces = { 'crew-sweater': ['knitwear', 'Sweater', 'top'], 'long-coat': ['jackets', 'Long coat', 'layer'], 'knee-dress': ['dresses', 'Dress', 'dress'], 'denim-shorts': ['shorts', 'Shorts', 'trousers'], 'midi-skirt': ['skirts', 'Skirt', 'trousers'] };
+assert.deepEqual(Object.keys(garmentBoards), Object.keys(garmentPieces));
+for (const [set, [category, name, part]] of Object.entries(garmentPieces)) {
+  assert.equal(new Set(garmentBoards[set].map(board => board.asset)).size, garmentBoards[set].length, `${set} assets are unique`);
+  for (const board of garmentBoards[set]) {
+    assert.ok(fs.existsSync(path.join(__dirname, '../public', board.asset)), `${board.asset} must exist`);
+    const result = look(category, name, board.colours[part]);
+    assert.deepEqual([result.asset, result.exact], [board.asset, true], `${board.label} is picked by its colour`);
+  }
+}
 assert.equal(look('shirts', 'Shirt', 'Orange').exact, false, 'A different shade is flagged');
 assert.equal(look('tops', 'Tee').exact, false, 'An unknown colour is flagged');
 assert.equal(look('jackets', 'Navy blazer', 'Navy').exact, false, 'A different jacket type is flagged');

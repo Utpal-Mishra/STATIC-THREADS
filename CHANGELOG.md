@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — More mannequin colours
+
+- Add 18 five-pose pictures: sweaters in black, navy, grey, burgundy and forest green; long coats in black, grey and navy; dresses in navy, burgundy and forest green; shorts in black, navy, beige and olive; skirts in black, navy and burgundy.
+
 ## 2026-12-22 — Clothing on the five-pose mannequin, no personal photo needed
 
 - Show each personal wardrobe piece on the photographed mannequin in five poses. Tops show the upper half, bottoms the lower half, and dresses and long coats the whole mannequin. Item photos are now optional and tucked away.

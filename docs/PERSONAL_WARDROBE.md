@@ -26,9 +26,9 @@ Priorities 2 and 3 add `/wardrobe/`, linked from Account and the existing My clo
 
 A piece without a photo is shown on the five-pose photographed mannequin (`lib/garment-mannequin.ts`, `components/GarmentMannequin.tsx`). The saved category, garment type, name and colour pick the closest existing picture: tops, shirts, knitwear and jackets show the upper half, bottoms the lower half, and dresses and long coats the whole mannequin. No photo of a person is needed, read, sent or stored, and there is no runtime AI service or migration. The same mannequin appears in outfit photo import, My outfits and planner outfits that have no catalogue board, one tile per piece.
 
-These are illustrative pictures, not the owner's garment: logos, prints, cut and exact shade are not reproduced. When the garment type or shade differs, the card says "Closest picture". Sweaters, long coats, dresses, shorts and skirts have one colour each. Kurtas, saris, jumpsuits, matching sets, boots, bags, scarves, ties and belts have no picture yet and the card says so. An item photo remains optional and takes priority for that piece; removing it restores the mannequin.
+These are illustrative pictures, not the owner's garment: logos, prints, cut and exact shade are not reproduced. When the garment type or shade differs, the card says "Closest picture". Sweaters come in six colours, shorts in five, and long coats, dresses and skirts in four each. Kurtas, saris, jumpsuits, matching sets, boots, bags, scarves, ties and belts have no picture yet and the card says so. An item photo remains optional and takes priority for that piece; removing it restores the mannequin.
 
-Pictures are listed in `data/*-image-sets.json`. After adding a board, run `python3 scripts/build_mannequin_boards.py` to make the light copies in `public/lookbooks/mannequin/v1` that the cards load.
+Pictures are listed in `data/*-image-sets.json`. After adding a board, run `python3 scripts/build_mannequin_boards.py` to make the light copies in `public/lookbooks/mannequin/v1` that the cards load. Most extra colours of the five garment boards are recoloured copies of one photograph, so cut and pose are identical across colours.
 
 ## Tests and limits
 
