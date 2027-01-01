@@ -58,6 +58,9 @@ jobs:
       - name: Validate outfit photo import contracts
         run: npm run test:outfit-import
 
+      - name: Validate clothing mannequin mapping
+        run: npm run test:mannequin
+
       - name: Validate Rush Hour planning
         run: npm run test:rush-hour
 

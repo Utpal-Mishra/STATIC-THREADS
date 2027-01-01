@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { catalogueMannequin, type MannequinBoard } from "@/lib/outfit-visuals";
 import { renderWebOutfit, searchWebOutfits, webOutfitsEnabled, type WebOutfit } from "@/lib/web-outfit-client";
 import type { Brief, Outfit } from "@/lib/outfit-planner";
+import { GarmentMannequin } from "@/components/GarmentMannequin";
 import { MannequinGallery } from "@/components/MannequinGallery";
 
 type RenderState = { status: "waiting" | "rendering" | "ready" | "error"; board?: MannequinBoard; message?: string };
@@ -48,7 +49,7 @@ export function OutfitVisuals({ outfit, brief }: { outfit: Outfit; brief: Brief 
   }
   return <div className="chat-outfit-visuals">
     {catalogue && !catalogueUnavailable ? <MannequinGallery board={catalogue} onUnavailable={() => setCatalogueUnavailable(true)} /> : <>
-      <p className="chat-visual-note">No matching mannequin set is available in the catalogue for this combination.</p>
+      <GarmentMannequin pieces={outfit.items} />
       <button type="button" className="chat-web-outfit-button" disabled={status === "searching" || busy.current} onClick={() => setConfirm(true)}>Suggest top 5 outfits from the web</button>
       {confirm ? <div className="chat-web-consent">
         <p>Search for up to five sourced outfit ideas and generate a five-view mannequin interpretation for each suitable result?</p>

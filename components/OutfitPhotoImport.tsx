@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GarmentCrop } from "@/components/GarmentCrop";
 import { useAuth } from "@/components/AuthProvider";
+import { GarmentMannequin } from "@/components/GarmentMannequin";
 import { clothingCategories, prepareImportPhoto, uniqueCandidates, validBox, type ClothingCategory, type GarmentCandidate, type ImportPhoto } from "@/lib/outfit-import";
 import { detectGarments, loadImportedGarments, recognitionEnabled, saveImportedGarments } from "@/lib/outfit-import-client";
 
@@ -70,7 +71,7 @@ function ImportSession({ userId }: { userId: string | null }) {
     finally { if (current === revision.current) setBusy(false); }
   }
   return <div className="outfit-import">
-    <section className="import-intro"><p className="eyebrow">One photo. Separate pieces.</p><h1>Import an outfit</h1><p>Drop a full-look photo, review the visible clothing, and choose what belongs in your wardrobe.</p><p className="import-note">Dresses, jumpsuits, coordinated sets, layers and clothing from any culture are welcome. Use the garment names that are right for you.</p></section>
+    <section className="import-intro"><p className="eyebrow">One photo. Separate pieces.</p><h1>Import an outfit</h1><p>Drop a full-look photo, review the visible clothing, and choose what belongs in your wardrobe. Static Threads never saves your photo. It saves only the clothing details and shows them on a mannequin.</p><p className="import-note">Dresses, jumpsuits, coordinated sets, layers and clothing from any culture are welcome. Use the garment names that are right for you.</p></section>
     <section className="import-panel" aria-label="Choose outfit photo">
       <label className="import-drop" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void choose(e.dataTransfer.files[0]); }}><strong>Drop a photo or choose an image</strong><span>JPEG, PNG or WebP · up to 12 MB</span><input key={fileKey} aria-label="Outfit photo" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => void choose(e.target.files?.[0])} /></label>
       <p className="import-note">Your photo stays in this tab until you explicitly run recognition. It is resized and file metadata is removed first. Closing or clearing the page removes the local photo and crops.</p>
@@ -101,6 +102,7 @@ function ImportSession({ userId }: { userId: string | null }) {
           <button type="button" onClick={() => { setItems(old => old.filter(value => value.id !== item.id)); setReviewed(false); setConfirmed([]); }}>Remove piece</button>
         </fieldset>
       </article>)}</div>
+      {selected.length ? <div className="import-mannequin"><h3>On the mannequin</h3><GarmentMannequin pieces={selected.map(item => ({ name: item.name, category: item.category, subcategory: item.detail, colour: item.colour }))} /></div> : null}
       <p>{selected.length} unique selected piece(s). Identical reviewed entries in the same photo are combined. Check for the same clothing imported from other photos yourself.</p>
       <label className="import-review"><input type="checkbox" checked={reviewed} disabled={busy} onChange={e => setReviewed(e.target.checked)} /> I have checked the selected names, categories and crops.</label>
       <div className="import-buttons"><button type="button" disabled={!ready} onClick={() => { setConfirmed(selected); setMessage(`${selected.length} piece(s) kept in this tab only. They will disappear when you leave or clear this page.`); }}>Keep selected in this session</button><button type="button" disabled={!ready || !userId} onClick={() => void save()}>Save selected to my wardrobe</button></div>

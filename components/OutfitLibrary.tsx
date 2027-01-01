@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { GarmentMannequin } from "@/components/GarmentMannequin";
+import type { MannequinPiece } from "@/lib/garment-mannequin";
 import { outfitKey, outfitLibrary, type OutfitAction, type OutfitEvent } from "@/lib/outfit-library";
 
 const views = [
@@ -27,7 +29,7 @@ export function OutfitLibrary() {
 function AccountOutfits({ userId }: { userId: string }) {
   const [action, setAction] = useState<OutfitAction>("saved");
   const [entries, setEntries] = useState<OutfitEvent[]>([]);
-  const [names, setNames] = useState<Record<string, string>>({});
+  const [pieces, setPieces] = useState<Record<string, MannequinPiece>>({});
   const [cursor, setCursor] = useState<OutfitEvent>();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -47,7 +49,7 @@ function AccountOutfits({ userId }: { userId: string }) {
       const page = await api.page(action, after);
       if (signal.aborted) return;
       setEntries(previous => after ? [...previous, ...page.entries] : page.entries);
-      setNames(previous => after ? { ...previous, ...page.names } : page.names);
+      setPieces(previous => after ? { ...previous, ...page.pieces } : page.pieces);
       setCursor(page.next);
     } catch {
       if (!signal.aborted) setLoadError(true);
@@ -63,7 +65,7 @@ function AccountOutfits({ userId }: { userId: string }) {
     const controller = new AbortController();
     lifetime.current = controller;
     setEntries([]);
-    setNames({});
+    setPieces({});
     setCursor(undefined);
     setMessage("");
     void load(controller.signal);
@@ -134,9 +136,10 @@ function AccountOutfits({ userId }: { userId: string }) {
       {visible.map(entry => <article className="personal-card personal-content" key={entry.id}>
         <h2>{entry.occasion || "Outfit"}</h2>
         <p><time dateTime={entry.created_at}>{dateFormat.format(new Date(entry.created_at))}</time></p>
-        <ul>{entry.item_ids.map(id => <li key={id}>{names[id] ?? "Piece no longer in wardrobe"}</li>)}</ul>
+        {entry.item_ids.some(id => pieces[id]) ? <GarmentMannequin pieces={entry.item_ids.flatMap(id => pieces[id] ?? [])} /> : null}
+        <ul>{entry.item_ids.map(id => <li key={id}>{pieces[id]?.name ?? "Piece no longer in wardrobe"}</li>)}</ul>
         {entry.action === "saved" ? <div className="personal-actions">
-          <button type="button" className="secondary" disabled={busy || loading || entry.item_ids.some(id => !names[id])} onClick={() => void change(entry, "favourite")}>Add to favourites</button>
+          <button type="button" className="secondary" disabled={busy || loading || entry.item_ids.some(id => !pieces[id])} onClick={() => void change(entry, "favourite")}>Add to favourites</button>
           <button type="button" className="secondary" disabled={busy || loading} onClick={() => void change(entry, "unsave")}>Unsave outfit</button>
         </div> : entry.action === "liked" ? <button type="button" className="secondary" disabled={busy || loading} onClick={() => void change(entry, "unfavourite")}>Remove favourite</button> : null}
       </article>)}
