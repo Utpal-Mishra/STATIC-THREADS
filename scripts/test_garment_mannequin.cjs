@@ -18,7 +18,10 @@ for (const item of catalog) {
 assert.equal(kind('tops', 'White Navy Raglan', 'long-sleeve raglan t-shirt'), 'long-top');
 assert.equal(kind('shirts', 'Navy Pattern Shirt', 'half-sleeve patterned shirt'), 'short-shirt');
 assert.equal(kind('shirts', 'Dress shirt'), 'shirt');
-assert.equal(kind('tops', 'Blue kurta', 'kurta'), 'tunic');
+assert.equal(kind('tops', 'Blue kurta', 'kurta'), 'kurta');
+assert.equal(kind('shirts', 'Cream sherwani'), 'tunic');
+assert.equal(kind('sets', 'White kurta set'), 'kurta', 'The picture shows a kurta with trousers');
+assert.equal(kind('sets', 'Linen co-ord'), 'set');
 assert.equal(kind('dresses', 'Silk sari'), 'drape');
 assert.equal(kind('bottoms', 'Pleated maxi skirt'), 'long-skirt');
 assert.equal(kind('trousers', 'Olive Cargo', 'cargo trousers'), 'cargo');
@@ -31,14 +34,14 @@ assert.equal(garmentColour('tailored'), null, 'Colours match whole words only');
 // Tops show the upper half, bottoms the lower half, full wear the whole mannequin.
 for (const [category, name] of [['tops', 'White tee'], ['shirts', 'Navy shirt'], ['jackets', 'Olive overshirt'], ['knitwear', 'Cream sweater']]) assert.equal(look(category, name)?.region, 'upper', name);
 for (const [category, name] of [['jeans', 'Black jeans'], ['trousers', 'Grey trousers'], ['shorts', 'Grey shorts'], ['skirts', 'Charcoal skirt']]) assert.equal(look(category, name)?.region, 'lower', name);
-for (const [category, name] of [['jackets', 'Camel long coat'], ['dresses', 'Black dress']]) assert.equal(look(category, name)?.region, 'full', name);
+for (const [category, name] of [['jackets', 'Camel long coat'], ['dresses', 'Black dress'], ['tops', 'Blue kurta']]) assert.equal(look(category, name)?.region, 'full', name);
 
 // The nearest colour is chosen, and anything that is not the same type and shade is flagged.
 assert.deepEqual([look('shirts', 'Shirt', 'Navy').shows, look('shirts', 'Shirt', 'Navy').exact], ['navy shirt', true]);
 assert.equal(look('tops', 'Black tee', 'Unknown').shows, 'black t-shirt', 'A colour in the name is used when the colour is not set');
 // Every colour of the five garment boards is on disk, listed once, and found by its own colour name.
 const garmentBoards = require('../data/garment-image-sets.json');
-const garmentPieces = { 'crew-sweater': ['knitwear', 'Sweater', 'top'], 'long-coat': ['jackets', 'Long coat', 'layer'], 'knee-dress': ['dresses', 'Dress', 'dress'], 'denim-shorts': ['shorts', 'Shorts', 'trousers'], 'midi-skirt': ['skirts', 'Skirt', 'trousers'] };
+const garmentPieces = { 'crew-sweater': ['knitwear', 'Sweater', 'top'], 'long-coat': ['jackets', 'Long coat', 'layer'], 'knee-dress': ['dresses', 'Dress', 'dress'], 'denim-shorts': ['shorts', 'Shorts', 'trousers'], 'midi-skirt': ['skirts', 'Skirt', 'trousers'], kurta: ['tops', 'Kurta', 'top'] };
 assert.deepEqual(Object.keys(garmentBoards), Object.keys(garmentPieces));
 for (const [set, [category, name, part]] of Object.entries(garmentPieces)) {
   assert.equal(new Set(garmentBoards[set].map(board => board.asset)).size, garmentBoards[set].length, `${set} assets are unique`);
@@ -50,6 +53,7 @@ for (const [set, [category, name, part]] of Object.entries(garmentPieces)) {
 }
 assert.equal(look('shirts', 'Shirt', 'Orange').exact, false, 'A different shade is flagged');
 assert.equal(look('tops', 'Tee').exact, false, 'An unknown colour is flagged');
+assert.equal(look('tops', 'Cream sherwani', 'Cream').exact, false, 'A sherwani only borrows the kurta picture');
 assert.equal(look('jackets', 'Navy blazer', 'Navy').exact, false, 'A different jacket type is flagged');
-for (const [category, name] of [['tops', 'Blue kurta'], ['dresses', 'Silk sari'], ['jumpsuits', 'Black jumpsuit'], ['shoes', 'Brown boots'], ['accessories', 'Silver watch'], ['other', 'Mystery']]) assert.equal(look(category, name), null, `${name} has no honest picture`);
+for (const [category, name] of [['dresses', 'Silk sari'], ['jumpsuits', 'Black jumpsuit'], ['shoes', 'Brown boots'], ['accessories', 'Silver watch'], ['other', 'Mystery']]) assert.equal(look(category, name), null, `${name} has no honest picture`);
 console.log('PASS: mannequin pictures, five poses, upper/lower/full crops, closest colours, and pieces without a picture.');

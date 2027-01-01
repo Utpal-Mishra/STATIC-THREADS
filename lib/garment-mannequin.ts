@@ -8,7 +8,7 @@ import { colourHex } from "./palette-colours";
 // no photo of them is read, sent or stored.
 export type MannequinPiece = { name: string; category: string; subcategory?: string | null; colour?: string | null };
 export type GarmentKind =
-  | "tee" | "vest" | "long-top" | "polo" | "shirt" | "short-shirt" | "striped-shirt" | "knit" | "tunic"
+  | "tee" | "vest" | "long-top" | "polo" | "shirt" | "short-shirt" | "striped-shirt" | "knit" | "kurta" | "tunic"
   | "trousers" | "jeans" | "cargo" | "shorts" | "skirt" | "long-skirt"
   | "dress" | "long-dress" | "drape" | "jumpsuit" | "set"
   | "jacket" | "overshirt" | "coat" | "trainers" | "loafers" | "sandals" | "shoes" | "boots" | "cap" | "bag" | "scarf" | "tie" | "belt";
@@ -59,17 +59,19 @@ function accessoryKind(text: string): GarmentKind | null {
 export function garmentKind(piece: MannequinPiece): GarmentKind | null {
   const text = words(`${piece.subcategory ?? ""} ${piece.name}`);
   const has = (pattern: RegExp) => pattern.test(text);
-  const wrapped = has(/ (sari|saree|lehenga) /), tunic = has(/ (kurta|kurti|tunic|kameez|kaftan|sherwani) /);
+  const wrapped = has(/ (sari|saree|lehenga) /), kurta = has(/ (kurtas?|kurtis?|kameez) /), tunic = has(/ (tunic|kaftan|sherwani) /);
   const long = has(/ (long|maxi|gown|full length|ankle length) /);
   switch (piece.category.toLowerCase()) {
     case "tops":
       if (wrapped) return "drape";
+      if (kurta) return "kurta";
       if (tunic) return "tunic";
       if (has(/ (vest|tank|cami|camisole|sleeveless) /)) return "vest";
       if (has(/ (sweater|jumper|hoodie|sweatshirt|cardigan|pullover) /)) return "knit";
       if (has(/ polo /)) return "polo";
       return has(/ (long sleeves?|full sleeves?|turtleneck|roll neck) /) ? "long-top" : "tee";
     case "shirts":
+      if (kurta) return "kurta";
       if (tunic) return "tunic";
       if (has(/ polo /)) return "polo";
       if (has(/ (short|half) sleeves? /)) return "short-shirt";
@@ -86,9 +88,9 @@ export function garmentKind(piece: MannequinPiece): GarmentKind | null {
     case "jeans": return "jeans";
     case "shorts": return "shorts";
     case "skirts": return long ? "long-skirt" : "skirt";
-    case "dresses": return wrapped ? "drape" : long ? "long-dress" : "dress";
+    case "dresses": return wrapped ? "drape" : kurta ? "kurta" : long ? "long-dress" : "dress";
     case "jumpsuits": return "jumpsuit";
-    case "sets": return wrapped ? "drape" : "set";
+    case "sets": return wrapped ? "drape" : kurta ? "kurta" : "set";
     case "shoes":
       if (has(/ boots? /)) return "boots";
       if (has(/ (sandals?|slides?|sliders?|flip flops?) /)) return "sandals";
@@ -97,7 +99,7 @@ export function garmentKind(piece: MannequinPiece): GarmentKind | null {
     case "accessories": return accessoryKind(text);
     default:
       if (wrapped) return "drape";
-      return tunic ? "tunic" : accessoryKind(text);
+      return kurta ? "kurta" : tunic ? "tunic" : accessoryKind(text);
   }
 }
 
@@ -111,6 +113,7 @@ const sources = {
   polo: { noun: "polo shirt", region: "upper", part: "top", sets: ["espresso-cream"] },
   sweater: { noun: "sweater", region: "upper", part: "top", sets: ["crew-sweater"] },
   overshirt: { noun: "overshirt", region: "upper", part: "layer", sets: ["layered-neutral"] },
+  kurta: { noun: "kurta", region: "full", part: "top", sets: ["kurta"] },
   coat: { noun: "long coat", region: "full", part: "layer", sets: ["long-coat"] },
   dress: { noun: "dress", region: "full", part: "dress", sets: ["knee-dress"] },
   trousers: { noun: "trousers", region: "lower", part: "trousers", sets: ["city-minimal", "powder-blue-cream", "espresso-cream", "forest-cream", "brown-black-olive"] },
@@ -125,12 +128,13 @@ const sources = {
 } satisfies Record<string, Source>;
 
 // `exact` marks the same garment type; the others are the nearest type we have
-// a photograph of, and the UI says so. Types left out (kurta, sari, jumpsuit,
+// a photograph of, and the UI says so. Types left out (sari, jumpsuit,
 // matching set, boots, bag, scarf, tie, belt) have no honest stand-in.
 const matches: Partial<Record<GarmentKind, { source: (keyof typeof sources)[]; exact: boolean }>> = {
   tee: { source: ["tee"], exact: true }, vest: { source: ["tee"], exact: false }, "long-top": { source: ["sweater"], exact: false },
   polo: { source: ["polo"], exact: true }, shirt: { source: ["shirt"], exact: true }, "short-shirt": { source: ["polo"], exact: false },
   "striped-shirt": { source: ["stripedShirt"], exact: true }, knit: { source: ["sweater"], exact: true },
+  kurta: { source: ["kurta"], exact: true }, tunic: { source: ["kurta"], exact: false },
   overshirt: { source: ["overshirt"], exact: true }, jacket: { source: ["overshirt"], exact: false }, coat: { source: ["coat"], exact: true },
   trousers: { source: ["trousers"], exact: true }, jeans: { source: ["jeans"], exact: true }, cargo: { source: ["cargo"], exact: true },
   shorts: { source: ["shorts"], exact: true }, skirt: { source: ["skirt"], exact: true }, "long-skirt": { source: ["skirt"], exact: false },

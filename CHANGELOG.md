@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Kurta on the mannequin
+
+- Show kurtas on the whole mannequin in blue, white, cream, navy, black, burgundy, forest green and mustard. Tunics, kaftans and sherwanis use it as the closest picture.
+
 ## 2026-12-29 — More mannequin colours
 
 - Add 18 five-pose pictures: sweaters in black, navy, grey, burgundy and forest green; long coats in black, grey and navy; dresses in navy, burgundy and forest green; shorts in black, navy, beige and olive; skirts in black, navy and burgundy.
